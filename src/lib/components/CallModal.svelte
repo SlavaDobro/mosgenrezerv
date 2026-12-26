@@ -28,7 +28,7 @@
 <!-- родной <dialog>: сам держит фокус внутри, закрывается по Esc и возвращает фокус на кнопку -->
 <dialog
 	bind:this={dialog}
-	class="on-steel"
+	class="on-plate"
 	aria-labelledby="call-title"
 	onclose={onClose}
 	onclick={(e) => e.target === dialog && dialog?.close()}
@@ -38,7 +38,7 @@
 			<Icon name="close" size={22} />
 		</button>
 		<h2 id="call-title" class="title pr-10 text-[1.5rem]">{lead.modal.title}</h2>
-		<p class="note mt-2 mb-6 text-on-steel-mid">{lead.modal.intro}</p>
+		<p class="note mt-2 mb-6 text-on-plate-mid">{lead.modal.intro}</p>
 		{#key run}
 			<LeadForm
 				variant="modal"
@@ -54,10 +54,10 @@
 		max-height: calc(100dvh - 2rem);
 		margin: auto;
 		padding: 0;
-		border: 1px solid var(--color-steel-line);
+		border: 1px solid var(--color-plate-line);
 		border-radius: var(--radius-panel);
-		background: var(--color-steel);
-		color: var(--color-on-steel);
+		background: var(--color-plate);
+		color: var(--color-on-plate);
 		overflow-y: auto;
 		overscroll-behavior: contain;
 	}
@@ -77,13 +77,13 @@
 		width: 2.75rem;
 		height: 2.75rem;
 		border-radius: var(--radius-ctl);
-		color: var(--color-on-steel-mid);
+		color: var(--color-on-plate-mid);
 		cursor: pointer;
 	}
 	@media (hover: hover) and (pointer: fine) {
 		.x:hover {
-			color: var(--color-on-steel);
-			background: var(--color-steel-raised);
+			color: var(--color-on-plate);
+			background: var(--color-plate-raised);
 		}
 	}
 	@media (prefers-reduced-motion: no-preference) {

@@ -100,14 +100,14 @@
 	}
 </script>
 
-<section id="podbor" class="section on-steel bg-steel text-on-steel" aria-labelledby="quiz-title">
+<section id="podbor" class="section on-plate bg-plate text-on-plate" aria-labelledby="quiz-title">
 	<div class="wrap">
 		<h2 id="quiz-title" class="headline">{quiz.title}</h2>
 		<p class="lede">{quiz.lede}</p>
 
 		<div
 			bind:this={card}
-			class="mt-9 rounded-panel border border-steel-line bg-steel-raised p-5 sm:p-8 lg:p-10"
+			class="mt-9 rounded-panel border border-plate-line bg-plate-raised p-5 sm:p-8 lg:p-10"
 		>
 			<div class="flex gap-1.5" aria-hidden="true">
 				{#each quiz.steps as s, i (s.key)}
@@ -121,7 +121,7 @@
 						<h3 data-step-title tabindex="-1" id="quiz-q" class="title text-[1.5rem]">
 							{current.question}
 						</h3>
-						<p id="quiz-hint" class="note mt-2 text-on-steel-mid">{current.hint}</p>
+						<p id="quiz-hint" class="note mt-2 text-on-plate-mid">{current.hint}</p>
 
 						<div
 							role="radiogroup"
@@ -144,7 +144,7 @@
 									<span class="mark" aria-hidden="true"><Icon name="check" size={14} stroke={3} /></span>
 									<span class="flex flex-col gap-1">
 										<span class="font-semibold">{opt.title}</span>
-										<span class="note text-on-steel-mid">{opt.text}</span>
+										<span class="note text-on-plate-mid">{opt.text}</span>
 									</span>
 								</button>
 							{/each}
@@ -161,7 +161,7 @@
 					>
 						<Icon name="back" size={18} />{quiz.back}
 					</button>
-					<span class="note order-last w-full text-on-steel-mid tabular-nums sm:order-none sm:w-auto"
+					<span class="note order-last w-full text-on-plate-mid tabular-nums sm:order-none sm:w-auto"
 						>{quiz.counter(step + 1)}</span
 					>
 					<!-- кнопка не блокируется: без ответа объясняем, что нужно выбрать -->
@@ -180,18 +180,18 @@
 			{:else if kit && result}
 				<div class="step mt-7 grid gap-x-12 gap-y-7 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
 					<div>
-						<p class="note font-semibold text-lamp">{quiz.result.badge}</p>
+						<p class="note font-semibold text-signal">{quiz.result.badge}</p>
 						<h3 data-step-title tabindex="-1" class="mt-2 text-[1.75rem] leading-[1.15] font-semibold">
 							Комплект: {kit.power.charAt(0).toLowerCase() + kit.power.slice(1)}
 						</h3>
 						<p class="mt-3 text-figure font-semibold tabular-nums">
 							{kit.price}
-							<span class="note font-normal text-on-steel-mid">{kits.priceNote}</span>
+							<span class="note font-normal text-on-plate-mid">{kits.priceNote}</span>
 						</p>
-						<p class="note mt-4 max-w-[54ch] text-on-steel-mid">
+						<p class="note mt-4 max-w-[54ch] text-on-plate-mid">
 							{quiz.result.base}
 							{#each result.notes as n (n)}{n}{' '}{/each}
-							<span class="text-on-steel">{quiz.result.confirm}</span>
+							<span class="text-on-plate">{quiz.result.confirm}</span>
 						</p>
 					</div>
 
@@ -204,7 +204,7 @@
 								>{quiz.result.restart}</button
 							>
 						</div>
-						<p class="note mt-4 text-on-steel-mid">{quiz.result.assure}</p>
+						<p class="note mt-4 text-on-plate-mid">{quiz.result.assure}</p>
 
 						<!-- ответы видны и правятся по одному, без прохода заново -->
 						<ul class="mt-5 flex flex-wrap gap-2">
@@ -219,7 +219,7 @@
 										)}"
 										onclick={() => go(i)}
 									>
-										<span class="text-on-steel-soft">{s.chip}:</span>
+										<span class="text-on-plate-soft">{s.chip}:</span>
 										{answerShort(s.key, answers[s.key])}
 									</button>
 								</li>
@@ -239,11 +239,11 @@
 		flex: 1;
 		height: 4px;
 		border-radius: 2px;
-		background: var(--color-steel-line);
+		background: var(--color-plate-line);
 		transition: background-color 250ms ease-out;
 	}
 	.progress.is-done {
-		background: var(--color-lamp);
+		background: var(--color-signal);
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
@@ -268,10 +268,10 @@
 		gap: 0.75rem;
 		min-height: 100%;
 		padding: 1rem 1.1rem;
-		border: 1px solid var(--color-steel-ctrl);
+		border: 1px solid var(--color-plate-ctrl);
 		border-radius: var(--radius-ctl);
-		background: var(--color-steel);
-		color: var(--color-on-steel);
+		background: var(--color-plate);
+		color: var(--color-on-plate);
 		text-align: start;
 		cursor: pointer;
 		transition:
@@ -289,7 +289,7 @@
 		width: 1.375rem;
 		height: 1.375rem;
 		margin-top: 0.1rem;
-		border: 1px solid var(--color-steel-ctrl);
+		border: 1px solid var(--color-plate-ctrl);
 		border-radius: 50%;
 		color: transparent;
 		transition:
@@ -297,13 +297,13 @@
 			border-color 150ms ease-out;
 	}
 	.option[aria-checked='true'] {
-		border-color: var(--color-lamp);
-		background: color-mix(in oklab, var(--color-lamp) 12%, var(--color-steel));
-		box-shadow: 0 0 0 1px var(--color-lamp);
+		border-color: var(--color-signal);
+		background: color-mix(in oklab, var(--color-signal) 12%, var(--color-plate));
+		box-shadow: 0 0 0 1px var(--color-signal);
 	}
 	.option[aria-checked='true'] .mark {
-		border-color: var(--color-lamp);
-		background: var(--color-lamp);
+		border-color: var(--color-signal);
+		background: var(--color-signal);
 		color: var(--color-ink);
 	}
 
@@ -317,10 +317,10 @@
 		gap: 0.4rem;
 		min-height: 2.75rem;
 		padding: 0.4rem 0.85rem;
-		border: 1px solid var(--color-steel-ctrl);
+		border: 1px solid var(--color-plate-ctrl);
 		border-radius: var(--radius-ctl);
 		font-size: var(--text-note);
-		color: var(--color-on-steel);
+		color: var(--color-on-plate);
 		cursor: pointer;
 		transition: border-color 150ms ease-out;
 	}
@@ -328,7 +328,7 @@
 	@media (hover: hover) and (pointer: fine) {
 		.option:hover,
 		.chip:hover {
-			border-color: var(--color-lamp);
+			border-color: var(--color-signal);
 		}
 	}
 </style>

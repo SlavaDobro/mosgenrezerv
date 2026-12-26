@@ -20,7 +20,7 @@
 
 	const title = `Генератор с автозапуском для загородного дома под ключ | ${site.brand}`;
 	const description = `Генератор с автозапуском во всесезонном кожухе: автоматика, монтаж за день. ${site.region}. Бесплатный осмотр, смета до начала работ, оплата после монтажа.`;
-	const ogImage = `${site.url}/img/hero-night-1632.jpg`;
+	const ogImage = `${site.url}/img/og-house.jpg`;
 
 	// разметка вопросов для поисковиков: тот же текст, что на странице
 	const faqLd = JSON.stringify({
@@ -47,8 +47,8 @@
 	<meta property="og:description" content={description} />
 	<meta property="og:url" content="{site.url}/" />
 	<meta property="og:image" content={ogImage} />
-	<meta property="og:image:width" content="1632" />
-	<meta property="og:image:height" content="918" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
 	<meta name="twitter:card" content="summary_large_image" />
 	{@html `<script type="application/ld+json">${faqLd}</` + `script>`}
 </svelte:head>
@@ -84,7 +84,7 @@
 		padding: 0.75rem 1.1rem;
 		border-radius: var(--radius-ctl);
 		background: var(--color-ink);
-		color: var(--color-paper);
+		color: var(--color-ground);
 		text-decoration: none;
 	}
 	.skip:focus {

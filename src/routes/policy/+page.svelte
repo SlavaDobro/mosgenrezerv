@@ -27,7 +27,7 @@
 </svelte:head>
 
 <DraftRibbon />
-<header class="border-b border-line">
+<header class="border-b border-ink">
 	<div class="wrap flex h-(--header-h) items-center justify-between gap-4">
 		<a href={home} class="text-ink no-underline" aria-label="{site.brand}: на главную">
 			<Logo descriptor={false} />
@@ -149,8 +149,8 @@
 	.summary {
 		margin-top: 1.5rem;
 		padding: 1rem 1.25rem;
-		border-inline-start: 3px solid var(--color-lamp);
-		background: var(--color-sunk);
+		border-inline-start: 3px solid var(--color-signal);
+		background: var(--color-tape);
 	}
 	.summary + p {
 		margin-top: 1rem;

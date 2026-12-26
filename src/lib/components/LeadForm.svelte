@@ -108,14 +108,14 @@
 {#if status === 'sent'}
 	<div bind:this={sentEl} tabindex="-1" class="sent" role="status">
 		<h3 class="title flex items-start gap-3 text-[1.5rem]">
-			<span class="mt-1 shrink-0 text-live-on-steel"><Icon name="check" size={24} stroke={2.5} /></span>
+			<span class="mt-1 shrink-0 text-live-on-plate"><Icon name="check" size={24} stroke={2.5} /></span>
 			{sentName ? lead.sent.titleNamed(sentName) : lead.sent.title}
 		</h3>
-		<p class="mt-3 text-on-steel-mid">{lead.sent.text}</p>
-		<p class="mt-4 mb-3 text-on-steel-mid">{lead.sent.urgent}</p>
+		<p class="mt-3 text-on-plate-mid">{lead.sent.text}</p>
+		<p class="mt-4 mb-3 text-on-plate-mid">{lead.sent.urgent}</p>
 		<ContactLinks phone />
 		{#if demo && site.draft}
-			<p class="note mt-5 border-t border-steel-line pt-4 text-on-steel-soft">
+			<p class="note mt-5 border-t border-plate-line pt-4 text-on-plate-soft">
 				Черновик: приёмник заявок ещё не подключён, эта заявка никуда не отправлена.
 			</p>
 		{/if}
@@ -124,7 +124,7 @@
 	<form novalidate onsubmit={submit} class="grid gap-4" aria-busy={status === 'sending'}>
 		{#if isPage && ui.interest}
 			<p class="interest">
-				<span><span class="text-on-steel-soft">{lead.interestPrefix}:</span> {ui.interest}</span>
+				<span><span class="text-on-plate-soft">{lead.interestPrefix}:</span> {ui.interest}</span>
 				<button
 					type="button"
 					class="interest-x"
@@ -216,13 +216,13 @@
 					<div class="mt-2"><ContactLinks phone /></div>
 				</div>
 			{:else if isPage}
-				<p class="note text-on-steel-mid">{lead.note}</p>
+				<p class="note text-on-plate-mid">{lead.note}</p>
 			{/if}
 		</div>
 
-		<p class="note text-on-steel-soft">
+		<p class="note text-on-plate-soft">
 			Нажимая кнопку, вы соглашаетесь с
-			<a href={resolve('/policy')} class="text-on-steel-mid underline"
+			<a href={resolve('/policy')} class="text-on-plate-mid underline"
 				>политикой обработки персональных данных</a
 			>.
 		</p>
@@ -240,9 +240,9 @@
 		justify-content: space-between;
 		gap: 0.5rem;
 		padding: 0.6rem 0.4rem 0.6rem 0.85rem;
-		border: 1px solid var(--color-lamp);
+		border: 1px solid var(--color-signal);
 		border-radius: var(--radius-ctl);
-		background: color-mix(in oklab, var(--color-lamp) 12%, var(--color-steel));
+		background: color-mix(in oklab, var(--color-signal) 12%, var(--color-plate));
 		font-size: var(--text-note);
 		line-height: 1.45;
 		overflow-wrap: anywhere;
@@ -254,24 +254,24 @@
 		width: 2.75rem;
 		height: 2.75rem;
 		margin: -0.5rem 0;
-		color: var(--color-on-steel-mid);
+		color: var(--color-on-plate-mid);
 		border-radius: var(--radius-ctl);
 		cursor: pointer;
 	}
 	.sent {
 		padding: 1.5rem;
-		border: 1px solid var(--color-live-on-steel);
+		border: 1px solid var(--color-live-on-plate);
 		border-radius: var(--radius-panel);
-		background: color-mix(in oklab, var(--color-live) 22%, var(--color-steel));
+		background: color-mix(in oklab, var(--color-live) 22%, var(--color-plate));
 	}
 	.sent:focus {
 		outline: none;
 	}
 	.failed {
 		padding: 1rem;
-		border: 1px solid var(--color-danger-on-steel);
+		border: 1px solid var(--color-danger-on-plate);
 		border-radius: var(--radius-ctl);
-		color: var(--color-on-steel);
+		color: var(--color-on-plate);
 		font-size: var(--text-note);
 	}
 	@media (prefers-reduced-motion: no-preference) {
@@ -287,7 +287,7 @@
 	}
 	@media (hover: hover) and (pointer: fine) {
 		.interest-x:hover {
-			color: var(--color-on-steel);
+			color: var(--color-on-plate);
 		}
 	}
 </style>

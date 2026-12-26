@@ -44,8 +44,8 @@
 			<Icon name="message" size={20} /><span class="label">Написать</span>
 		</button>
 	</div>
-	<div bind:this={menu} id="contact-menu" popover class="on-steel menu">
-		<p class="note mb-3 text-on-steel-mid">Ответим {site.hours}</p>
+	<div bind:this={menu} id="contact-menu" popover class="on-plate menu">
+		<p class="note mb-3 text-on-plate-mid">Ответим {site.hours}</p>
 		<ContactLinks phone />
 	</div>
 {/if}
@@ -99,10 +99,10 @@
 		max-width: calc(100vw - 2rem);
 		margin: 0;
 		padding: 1rem;
-		border: 1px solid var(--color-steel-line);
+		border: 1px solid var(--color-plate-line);
 		border-radius: var(--radius-panel);
-		background: var(--color-steel);
-		color: var(--color-on-steel);
+		background: var(--color-plate);
+		color: var(--color-on-plate);
 		box-shadow: 0 16px 40px -12px oklch(0 0 0 / 0.45);
 	}
 	@media (prefers-reduced-motion: no-preference) {

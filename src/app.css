@@ -1,116 +1,184 @@
 @import 'tailwindcss';
 
-/* Шрифт один на весь сайт: Geologica (OFL), файлы лежат в static/fonts */
+/*
+ * Два шрифта (оба OFL, файлы в src/lib/fonts):
+ * Sofia Sans Extra Condensed — заголовки и цифры, узкий, как гравировка на шильдике;
+ * Golos Text — весь остальной текст.
+ */
 @font-face {
-	font-family: 'Geologica';
+	font-family: 'Sofia Sans Extra Condensed';
 	font-style: normal;
 	font-display: swap;
-	font-weight: 100 900;
-	src: url('./lib/fonts/geologica-cyrillic-ext-wght-normal.woff2') format('woff2-variations');
+	font-weight: 1 1000;
+	src: url('./lib/fonts/sofia-sans-extra-condensed-cyrillic-ext-wght-normal.woff2')
+		format('woff2-variations');
 	unicode-range:
 		U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
 }
 @font-face {
-	font-family: 'Geologica';
+	font-family: 'Sofia Sans Extra Condensed';
 	font-style: normal;
 	font-display: swap;
-	font-weight: 100 900;
-	src: url('./lib/fonts/geologica-cyrillic-wght-normal.woff2') format('woff2-variations');
+	font-weight: 1 1000;
+	src: url('./lib/fonts/sofia-sans-extra-condensed-cyrillic-wght-normal.woff2')
+		format('woff2-variations');
 	unicode-range:
 		U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 @font-face {
-	font-family: 'Geologica';
+	font-family: 'Sofia Sans Extra Condensed';
 	font-style: normal;
 	font-display: swap;
-	font-weight: 100 900;
-	src: url('./lib/fonts/geologica-latin-ext-wght-normal.woff2') format('woff2-variations');
+	font-weight: 1 1000;
+	src: url('./lib/fonts/sofia-sans-extra-condensed-latin-ext-wght-normal.woff2')
+		format('woff2-variations');
 	unicode-range:
 		U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
 		U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113,
 		U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-	font-family: 'Geologica';
+	font-family: 'Sofia Sans Extra Condensed';
 	font-style: normal;
 	font-display: swap;
-	font-weight: 100 900;
-	src: url('./lib/fonts/geologica-latin-wght-normal.woff2') format('woff2-variations');
+	font-weight: 1 1000;
+	src: url('./lib/fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2')
+		format('woff2-variations');
+	unicode-range:
+		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+		U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+	font-family: 'Golos Text';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 400 900;
+	src: url('./lib/fonts/golos-text-cyrillic-ext-wght-normal.woff2') format('woff2-variations');
+	unicode-range:
+		U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+	font-family: 'Golos Text';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 400 900;
+	src: url('./lib/fonts/golos-text-cyrillic-wght-normal.woff2') format('woff2-variations');
+	unicode-range:
+		U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+	font-family: 'Golos Text';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 400 900;
+	src: url('./lib/fonts/golos-text-latin-ext-wght-normal.woff2') format('woff2-variations');
+	unicode-range:
+		U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+		U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113,
+		U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+	font-family: 'Golos Text';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 400 900;
+	src: url('./lib/fonts/golos-text-latin-wght-normal.woff2') format('woff2-variations');
 	unicode-range:
 		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
 		U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 /*
- * Запасные шрифты, подогнанные под ширину Geologica: пока она грузится, строки
- * переносятся там же и текст не прыгает. Ширина измерена на русском тексте сайта:
- * Segoe UI уже на 7,7–8,2 %, Arial на 3–6,8 %. Roboto на этом ПК нет, для него взято
- * значение Arial, на Android стоит перепроверить. Высота строки везде задана явно,
- * поэтому ascent и descent влияют только на положение базовой линии.
+ * Запасные шрифты подогнаны по ширине, чтобы строки не прыгали, пока грузятся основные.
+ * Ширина измерена на русском тексте сайта в Chrome на Windows: Golos шире Segoe UI на 7,5 %
+ * и шире Arial на 7 %, Sofia занимает 74 % ширины Arial Narrow и 60 % ширины Arial.
+ * Roboto на этом ПК нет, для него взяты значения Arial: на Android стоит перепроверить.
  */
 @font-face {
-	font-family: 'Geologica Fallback';
+	font-family: 'Golos Fallback';
 	src: local('Segoe UI');
-	size-adjust: 108%;
-	ascent-override: 91%;
-	descent-override: 26%;
+	size-adjust: 107.5%;
+	ascent-override: 92%;
+	descent-override: 25%;
 	line-gap-override: 0%;
 }
 @font-face {
-	font-family: 'Geologica Fallback Arial';
+	font-family: 'Golos Fallback Arial';
 	src: local('Roboto'), local('Arial');
-	size-adjust: 106%;
+	size-adjust: 107%;
 	ascent-override: 92%;
-	descent-override: 26%;
+	descent-override: 25%;
+	line-gap-override: 0%;
+}
+@font-face {
+	font-family: 'Sofia Fallback';
+	src: local('Arial Narrow');
+	size-adjust: 74%;
+	ascent-override: 118%;
+	descent-override: 32%;
+	line-gap-override: 0%;
+}
+@font-face {
+	font-family: 'Sofia Fallback Arial';
+	src: local('Roboto'), local('Arial');
+	size-adjust: 60%;
+	ascent-override: 145%;
+	descent-override: 40%;
 	line-gap-override: 0%;
 }
 
 /*
- * Палитра снята с предмета: белый снег, антрацит стального кожуха,
- * жёлтый свет в окне. Жёлтый значит «питание есть»: главная кнопка,
- * строка «Дом» на схеме, выбранный ответ. Зелёный только для «принято».
- * Контраст пар посчитан: текст на белом 15.7 и 6.3, на антраците 14.1 / 8.8 / 5.6,
- * тёмный текст на жёлтом 9.8, границы полей не ниже 3.6.
+ * Палитра снята с электрощита: серый корпус (как RAL 7035), графитовая гравировка,
+ * белая маркировочная лента, чёрный шильдик. Акцент один, сигнальный оранжевый:
+ * им отмечено всё, что относится к генератору, и главная кнопка.
+ * Контраст: текст на сером 12,3 и 5,9; на чёрном шильдике 16,1 / 9,2 / 5,8;
+ * тёмный текст на оранжевом 6,3; рамки полей не ниже 3,5.
  */
 @theme {
-	--font-sans: 'Geologica', 'Geologica Fallback', 'Geologica Fallback Arial', system-ui, sans-serif;
+	--font-sans: 'Golos Text', 'Golos Fallback', 'Golos Fallback Arial', system-ui, sans-serif;
+	--font-display:
+		'Sofia Sans Extra Condensed', 'Sofia Fallback', 'Sofia Fallback Arial', system-ui, sans-serif;
 
-	--color-paper: #ffffff;
-	--color-sunk: #f3f5f6;
-	--color-line: #d3d9de;
-	--color-line-strong: #7d8892;
-	--color-ink: #1e2429;
-	--color-mid: #56616b;
+	--color-ground: #d5d9d4;
+	--color-recess: #c8cdc7;
+	--color-tape: #f6f7f3;
+	--color-line: #aab0aa;
+	--color-line-strong: #6b716d;
+	--color-ink: #17191a;
+	--color-mid: #474c4a;
 
-	/* ночь на фото первого экрана: фон под ним того же цвета, что тени на снимке */
-	--color-dusk: #0d121b;
-	--color-steel: #262c32;
-	--color-steel-raised: #323a42;
-	--color-steel-line: #47515b;
-	--color-steel-ctrl: #8a97a3;
-	--color-on-steel: #ffffff;
-	--color-on-steel-mid: #c5cdd4;
-	--color-on-steel-soft: #9aa5af;
+	--color-plate: #17191a;
+	--color-plate-raised: #232729;
+	--color-plate-line: #3a4043;
+	--color-plate-ctrl: #8a938f;
+	--color-on-plate: #f4f5f1;
+	--color-on-plate-mid: #b9beb8;
+	--color-on-plate-soft: #8f9692;
 
-	--color-lamp: #ffc42e;
-	--color-lamp-deep: #f2b310;
-	--color-lamp-wash: #fff3cf;
-	--color-lamp-ink: #7a5600;
+	--color-signal: #f07a12;
+	--color-signal-deep: #d96a08;
+	--color-signal-wash: #fbe3c8;
+	--color-signal-ink: #8a3f00;
 
-	--color-live: #1f7a4d;
-	--color-live-wash: #e3f2ea;
-	--color-live-on-steel: #7fd6a6;
-	--color-danger: #b3261e;
-	--color-danger-on-steel: #ffb4a6;
+	/* лампы на панели первого экрана */
+	--color-lamp-green: #36c173;
+	--color-lamp-amber: #ffb347;
+	--color-lamp-red: #f0564d;
+
+	--color-live: #17663f;
+	--color-live-wash: #dcefe3;
+	--color-live-on-plate: #7fd6a6;
+	--color-danger: #a8261e;
+	--color-danger-on-plate: #ffa99c;
 
 	/* шкала кеглей: роль = размер + интерлиньяж + насыщенность */
-	--text-display: clamp(2.125rem, 1.25rem + 3.9vw, 4rem);
-	--text-display--line-height: 1.06;
-	--text-headline: clamp(1.75rem, 1.3rem + 1.9vw, 2.625rem);
-	--text-headline--line-height: 1.14;
-	--text-title: 1.3125rem;
-	--text-title--line-height: 1.25;
-	--text-figure: 1.75rem;
-	--text-figure--line-height: 1.15;
+	--text-display: clamp(3.25rem, 2rem + 5.4vw, 6.25rem);
+	--text-display--line-height: 0.92;
+	--text-headline: clamp(2.5rem, 1.9rem + 2.5vw, 4rem);
+	--text-headline--line-height: 1;
+	--text-title: 1.1875rem;
+	--text-title--line-height: 1.3;
+	--text-figure: 2.5rem;
+	--text-figure--line-height: 1;
 	--text-body: 1.0625rem;
 	--text-body--line-height: 1.55;
 	--text-note: 0.9375rem;
@@ -118,16 +186,16 @@
 
 	--ease-out-soft: cubic-bezier(0.2, 0, 0, 1);
 
-	--radius-ctl: 6px;
-	--radius-panel: 10px;
+	--radius-ctl: 3px;
+	--radius-panel: 4px;
 }
 
 :root {
 	color-scheme: light;
 	--gutter: clamp(1.25rem, 4vw, 2.5rem);
-	--page: 75rem;
+	--page: 78rem;
 	--header-h: 4rem;
-	--section: clamp(3.75rem, 2.5rem + 5vw, 7rem);
+	--section: clamp(4rem, 2.5rem + 5.5vw, 7.5rem);
 }
 @media (max-width: 639px) {
 	:root {
@@ -161,7 +229,7 @@
 	}
 
 	body {
-		background: var(--color-paper);
+		background: var(--color-ground);
 		color: var(--color-ink);
 		font-family: var(--font-sans);
 		font-size: var(--text-body);
@@ -189,18 +257,18 @@
 	}
 
 	::selection {
-		background: var(--color-lamp);
+		background: var(--color-signal);
 		color: var(--color-ink);
 	}
 
-	/* кольцо фокуса: тёмное на светлом, жёлтое на антраците */
+	/* кольцо фокуса: графитовое на светлом, оранжевое на чёрном шильдике */
 	:focus-visible {
 		outline: 2px solid var(--color-ink);
 		outline-offset: 3px;
-		border-radius: 3px;
+		border-radius: 2px;
 	}
-	.on-steel :focus-visible {
-		outline-color: var(--color-lamp);
+	.on-plate :focus-visible {
+		outline-color: var(--color-signal);
 	}
 
 	button,
@@ -240,40 +308,51 @@
 	.section {
 		padding-block: var(--section);
 	}
+	/* светлые блоки разделяет линия, как стык панелей на щите */
+	.section-rule {
+		border-top: 1px solid var(--color-line);
+	}
 	.headline {
+		font-family: var(--font-display);
 		font-size: var(--text-headline);
-		line-height: 1.14;
-		font-weight: 650;
-		letter-spacing: -0.015em;
+		line-height: 1;
+		font-weight: 700;
+		letter-spacing: 0.002em;
 	}
 	.lede {
-		margin-top: 1rem;
-		max-width: 62ch;
+		margin-top: 1.1rem;
+		max-width: 60ch;
 		color: var(--color-mid);
 	}
-	.on-steel .lede {
-		color: var(--color-on-steel-mid);
+	.on-plate .lede {
+		color: var(--color-on-plate-mid);
 	}
 	.title {
 		font-size: var(--text-title);
-		line-height: 1.25;
+		line-height: 1.3;
 		font-weight: 600;
-		letter-spacing: -0.005em;
+	}
+	.figure {
+		font-family: var(--font-display);
+		font-size: var(--text-figure);
+		line-height: 1;
+		font-weight: 700;
+		font-variant-numeric: tabular-nums;
 	}
 	.note {
 		font-size: var(--text-note);
 		line-height: 1.5;
 	}
 
-	/* Кнопки: одна залитая жёлтая на экран, остальные контурные */
+	/* Кнопки: на экране одна оранжевая, остальные контурные или графитовые */
 	.btn {
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
 		gap: 0.5rem;
 		min-height: 3rem;
-		padding: 0.75rem 1.4rem;
-		border: 1px solid transparent;
+		padding: 0.75rem 1.35rem;
+		border: 1.5px solid transparent;
 		border-radius: var(--radius-ctl);
 		font-size: 1rem;
 		line-height: 1.2;
@@ -295,21 +374,23 @@
 		cursor: default;
 	}
 	.btn-primary {
-		background: var(--color-lamp);
+		background: var(--color-signal);
+		border-color: var(--color-signal);
 		color: var(--color-ink);
 	}
 	.btn-outline {
-		border-color: var(--color-line-strong);
+		border-color: var(--color-ink);
 		color: var(--color-ink);
 		background: transparent;
 	}
-	.on-steel .btn-outline {
-		border-color: var(--color-steel-ctrl);
-		color: var(--color-on-steel);
+	.on-plate .btn-outline {
+		border-color: var(--color-plate-ctrl);
+		color: var(--color-on-plate);
 	}
 	.btn-dark {
 		background: var(--color-ink);
-		color: var(--color-paper);
+		border-color: var(--color-ink);
+		color: var(--color-tape);
 	}
 	.btn-sm {
 		min-height: 2.75rem;
@@ -317,38 +398,41 @@
 	}
 	@media (hover: hover) and (pointer: fine) {
 		.btn-primary:not(:disabled):hover {
-			background: var(--color-lamp-deep);
+			background: var(--color-signal-deep);
+			border-color: var(--color-signal-deep);
 		}
 		.btn-outline:not(:disabled):hover {
-			border-color: var(--color-ink);
-			background: var(--color-sunk);
+			background: var(--color-ink);
+			color: var(--color-tape);
 		}
-		.on-steel .btn-outline:not(:disabled):hover {
-			border-color: var(--color-lamp);
-			background: var(--color-steel-raised);
+		.on-plate .btn-outline:not(:disabled):hover {
+			border-color: var(--color-signal);
+			background: var(--color-plate-raised);
+			color: var(--color-on-plate);
 		}
 		.btn-dark:not(:disabled):hover {
-			background: var(--color-steel-raised);
+			background: var(--color-plate-line);
+			border-color: var(--color-plate-line);
 		}
 	}
 
-	/* Поля формы стоят на антраците */
+	/* Поля формы стоят на чёрном шильдике */
 	.field {
 		display: grid;
 		gap: 0.4rem;
 	}
 	.field-label {
 		font-size: var(--text-note);
-		color: var(--color-on-steel-mid);
+		color: var(--color-on-plate-mid);
 	}
 	.field-input {
 		width: 100%;
 		min-height: 3rem;
 		padding: 0.7rem 0.9rem;
-		border: 1px solid var(--color-steel-ctrl);
+		border: 1px solid var(--color-plate-ctrl);
 		border-radius: var(--radius-ctl);
-		background: var(--color-steel-raised);
-		color: var(--color-on-steel);
+		background: var(--color-plate);
+		color: var(--color-on-plate);
 		font-family: inherit;
 		line-height: 1.4;
 		transition:
@@ -356,23 +440,23 @@
 			box-shadow 150ms ease-out;
 	}
 	.field-input::placeholder {
-		color: var(--color-on-steel-soft);
+		color: var(--color-on-plate-soft);
 		opacity: 1;
 	}
 	.field-input:focus {
 		outline: none;
-		border-color: var(--color-lamp);
-		box-shadow: 0 0 0 1px var(--color-lamp);
+		border-color: var(--color-signal);
+		box-shadow: 0 0 0 1px var(--color-signal);
 	}
 	.field-input[aria-invalid='true'] {
-		border-color: var(--color-danger-on-steel);
-		box-shadow: 0 0 0 1px var(--color-danger-on-steel);
+		border-color: var(--color-danger-on-plate);
+		box-shadow: 0 0 0 1px var(--color-danger-on-plate);
 	}
-	/* поле с ошибкой в фокусе: красная рамка остаётся, жёлтое кольцо показывает фокус */
+	/* поле с ошибкой в фокусе: красная рамка остаётся, оранжевое кольцо показывает фокус */
 	.field-input[aria-invalid='true']:focus {
 		box-shadow:
-			0 0 0 1px var(--color-danger-on-steel),
-			0 0 0 3px var(--color-lamp);
+			0 0 0 1px var(--color-danger-on-plate),
+			0 0 0 3px var(--color-signal);
 	}
 	/* в режиме высокой контрастности тени не рисуются, возвращаем системный контур */
 	@media (forced-colors: active) {
@@ -383,11 +467,11 @@
 	}
 	.field-hint {
 		font-size: var(--text-note);
-		color: var(--color-on-steel-soft);
+		color: var(--color-on-plate-soft);
 	}
 	.field-error {
 		font-size: var(--text-note);
-		color: var(--color-danger-on-steel);
+		color: var(--color-danger-on-plate);
 	}
 
 	.sr-only-live {
@@ -397,21 +481,5 @@
 		overflow: hidden;
 		clip-path: inset(50%);
 		white-space: nowrap;
-	}
-
-	/* Появление при прокрутке: только там, где движение показывает порядок */
-	@media (prefers-reduced-motion: no-preference) {
-		.js .reveal {
-			opacity: 0;
-			translate: 0 12px;
-			transition:
-				opacity 400ms var(--ease-out-soft),
-				translate 400ms var(--ease-out-soft);
-			transition-delay: calc(var(--i, 0) * 100ms);
-		}
-		.js .reveal.is-in {
-			opacity: 1;
-			translate: 0 0;
-		}
 	}
 }

@@ -6,11 +6,13 @@
 	import Logo from './Logo.svelte';
 </script>
 
-<header
-	class="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur-sm supports-[backdrop-filter]:bg-paper/90"
->
+<header class="sticky top-0 z-40 border-b border-ink bg-ground">
 	<div class="wrap flex h-(--header-h) items-center gap-2 sm:gap-3 lg:gap-5">
-		<a href="#top" class="shrink-0 text-ink no-underline max-sm:min-w-0 max-sm:shrink" aria-label="{site.brand}: в начало страницы">
+		<a
+			href="#top"
+			class="shrink-0 text-ink no-underline max-sm:min-w-0 max-sm:shrink"
+			aria-label="{site.brand}: в начало страницы"
+		>
 			<Logo />
 		</a>
 
@@ -18,9 +20,7 @@
 			<ul class="flex gap-4 xl:gap-6">
 				{#each nav as item (item.href)}
 					<li>
-						<a
-							href={item.href}
-							class="nav-link flex min-h-11 items-center text-[0.9375rem] text-mid no-underline"
+						<a href={item.href} class="nav-link flex min-h-11 items-center text-[0.9375rem] text-mid no-underline"
 							>{item.label}</a
 						>
 					</li>
@@ -44,7 +44,7 @@
 		<!-- палец: звонок кнопкой 44×44 -->
 		<a
 			href={site.phone.href}
-			class="phone-compact ml-auto size-11 shrink-0 place-items-center rounded-ctl border border-line-strong text-ink"
+			class="phone-compact ml-auto size-11 shrink-0 place-items-center rounded-ctl border-[1.5px] border-ink text-ink"
 			aria-label="Позвонить: {site.phone.display}"
 			onclick={() => goal('call')}
 		>
@@ -75,14 +75,20 @@
 			display: grid;
 		}
 	}
+	.nav-link,
+	.callback {
+		transition: color 150ms ease-out;
+	}
 	@media (hover: hover) and (pointer: fine) {
 		.nav-link:hover,
 		.callback:hover {
 			color: var(--color-ink);
 		}
-	}
-	.nav-link,
-	.callback {
-		transition: color 150ms ease-out;
+		.nav-link:hover {
+			text-decoration: underline;
+			text-decoration-thickness: 2px;
+			text-underline-offset: 0.4em;
+			text-decoration-color: var(--color-signal);
+		}
 	}
 </style>

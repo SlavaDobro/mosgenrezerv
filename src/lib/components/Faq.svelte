@@ -3,15 +3,15 @@
 	import Icon from './Icon.svelte';
 </script>
 
-<section id="voprosy" class="section border-t border-line" aria-labelledby="faq-title">
+<section id="voprosy" class="section section-rule" aria-labelledby="faq-title">
 	<div class="wrap">
 		<h2 id="faq-title" class="headline">{faq.title}</h2>
 
-		<div class="mt-8 grid gap-y-10">
+		<div class="mt-9 grid gap-y-10">
 			{#each faq.groups as group (group.title)}
 				<div class="grid gap-x-14 gap-y-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)]">
-					<h3 class="title lg:pt-4">{group.title}</h3>
-					<div class="border-t border-line">
+					<h3 class="font-display text-[1.75rem] leading-[1.05] font-bold lg:pt-3">{group.title}</h3>
+					<div class="border-t-2 border-ink">
 						{#each group.items as item (item.q)}
 							<details class="border-b border-line">
 								<summary>
@@ -54,6 +54,7 @@
 	}
 	details[open] .sign {
 		rotate: 45deg;
+		color: var(--color-signal-ink);
 	}
 	@media (hover: hover) and (pointer: fine) {
 		summary:hover .sign {

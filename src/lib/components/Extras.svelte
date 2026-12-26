@@ -2,7 +2,7 @@
 	import { extras } from '#lib/content.js';
 </script>
 
-<section id="ceny" class="section bg-sunk" aria-labelledby="extras-title">
+<section id="ceny" class="section bg-tape" aria-labelledby="extras-title">
 	<div class="wrap grid gap-x-14 gap-y-8 lg:grid-cols-2">
 		<div>
 			<h2 id="extras-title" class="headline">{extras.title}</h2>
@@ -16,12 +16,10 @@
 				<caption class="sr-only-live">{extras.caption}</caption>
 				<thead>
 					<tr class="note text-mid">
-						<th scope="col" class="border-b border-line-strong py-3 pr-4 text-start font-normal"
+						<th scope="col" class="border-b-2 border-ink py-3 pr-4 text-start font-normal"
 							>{extras.columns[0]}</th
 						>
-						<th scope="col" class="border-b border-line-strong py-3 text-end font-normal"
-							>{extras.columns[1]}</th
-						>
+						<th scope="col" class="border-b-2 border-ink py-3 text-end font-normal">{extras.columns[1]}</th>
 					</tr>
 				</thead>
 				<tbody>
@@ -29,7 +27,7 @@
 						<tr>
 							<th scope="row" class="border-b border-line py-3.5 pr-4 text-start font-normal">{name}</th>
 							<td
-								class="border-b border-line py-3.5 text-end font-semibold whitespace-nowrap tabular-nums"
+								class="border-b border-line py-2.5 text-end font-display text-[1.5rem] leading-none font-bold whitespace-nowrap tabular-nums"
 								>{cost}</td
 							>
 						</tr>

@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { outage, type TrackState } from '#lib/content.js';
-	import { inview } from '#lib/motion.js';
 
 	const rows = [
 		{ key: 'grid', name: outage.tracks[0] },
@@ -8,25 +7,31 @@
 		{ key: 'home', name: outage.tracks[2] }
 	] as const;
 
-	const label = (key: (typeof rows)[number]['key'], state: TrackState) =>
-		outage.stateLabels[key][state];
+	type Key = (typeof rows)[number]['key'];
+	const label = (key: Key, state: TrackState) => outage.stateLabels[key][state];
+	/** Уровень изменился относительно прошлого шага: на широком экране рисуем фронт. */
+	const edge = (key: Key, i: number) => i > 0 && outage.phases[i - 1][key] !== outage.phases[i][key];
 </script>
 
-<section class="section border-t border-line" aria-labelledby="outage-title">
+<section class="section bg-tape" aria-labelledby="outage-title">
 	<div class="wrap">
 		<h2 id="outage-title" class="headline">{outage.title}</h2>
 		<p class="lede">{outage.lede}</p>
 
-		<ol class="mt-10 grid gap-y-10 lg:grid-cols-4">
+		<!-- временная диаграмма: три сигнала, четыре момента. Линия вверху значит «есть», внизу «нет» -->
+		<ol class="chart mt-10 grid gap-y-10 lg:grid-cols-4">
 			{#each outage.phases as phase, i (phase.title)}
-				<li class="reveal" style="--i: {i}" {@attach inview()}>
-					<p class="pr-6 text-title font-semibold tracking-[-0.01em] tabular-nums">{phase.time}</p>
+				<li>
+					<p class="pr-6 font-display text-[1.75rem] leading-none font-bold tabular-nums">{phase.time}</p>
 
-					<!-- три линии: кто в этот момент питает дом -->
-					<div class="mt-4 grid gap-1" aria-hidden="true">
+					<div class="mt-4 grid gap-2" aria-hidden="true">
 						{#each rows as row (row.key)}
-							<div class="bar" data-track={row.key} data-state={phase[row.key]}>
-								<span class="font-semibold">{row.name}</span>
+							<div
+								class={['level', { edge: edge(row.key, i) }]}
+								data-track={row.key}
+								data-state={phase[row.key]}
+							>
+								<span class="name">{row.name}</span>
 								<span>{label(row.key, phase[row.key])}</span>
 							</div>
 						{/each}
@@ -46,55 +51,57 @@
 </section>
 
 <style>
-	.bar {
+	.level {
+		--c: var(--color-ink);
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 		gap: 0.75rem;
-		min-height: 2.25rem;
-		padding: 0.3rem 0.75rem;
+		height: 2.75rem;
+		padding-inline: 0.75rem;
 		font-size: 0.875rem;
 		line-height: 1.2;
-		border: 1px dashed var(--color-line-strong);
 		color: var(--color-mid);
-		border-radius: 4px;
+		/* «нет»: линия сигнала лежит внизу */
+		border-bottom: 3px solid var(--c);
+		border-top: 3px solid transparent;
 	}
-	.bar[data-state='on'] {
-		border: 1px solid var(--color-ink);
-		background: var(--color-ink);
-		color: var(--color-paper);
+	.level[data-track='gen'] {
+		--c: var(--color-signal);
 	}
-	.bar[data-state='warm'] {
-		border: 1px solid var(--color-ink);
-		color: var(--color-paper);
+	.name {
+		font-weight: 600;
+		color: var(--color-ink);
+	}
+	/* «есть»: линия поднята, под ней заливка */
+	.level[data-state='on'] {
+		border-top-color: var(--c);
+		border-bottom-color: transparent;
+		background: color-mix(in oklab, var(--c) 13%, transparent);
+		color: var(--color-ink);
+	}
+	/* прогрев: генератор уже работает, но дом ещё не питает */
+	.level[data-state='warm'] {
+		border-top: 3px dashed var(--c);
+		border-bottom-color: transparent;
 		background: repeating-linear-gradient(
 			-45deg,
-			var(--color-ink) 0 8px,
-			var(--color-steel-raised) 8px 16px
+			color-mix(in oklab, var(--c) 22%, transparent) 0 6px,
+			transparent 6px 12px
 		);
-	}
-	/* жёлтый на сайте значит одно: в доме есть свет */
-	.bar[data-track='home'][data-state='on'] {
-		border-color: var(--color-lamp);
-		background: var(--color-lamp);
 		color: var(--color-ink);
 	}
 
-	/* на широком экране полосы соседних шагов смыкаются в непрерывные линии */
+	/* на широком экране уровни соседних шагов смыкаются в непрерывные линии */
 	@media (min-width: 1024px) {
-		.bar {
-			border-radius: 0;
-			border-inline-width: 0;
+		.level.edge {
+			box-shadow: inset 3px 0 0 var(--c);
 		}
-		li:first-child .bar {
-			border-start-start-radius: 4px;
-			border-end-start-radius: 4px;
-			border-inline-start-width: 1px;
+		li:not(:first-child) .name {
+			display: none;
 		}
-		li:last-child .bar {
-			border-start-end-radius: 4px;
-			border-end-end-radius: 4px;
-			border-inline-end-width: 1px;
+		li:not(:first-child) .level {
+			justify-content: flex-end;
 		}
 	}
 </style>

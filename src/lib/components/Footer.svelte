@@ -5,10 +5,13 @@
 	let { home = '' }: { home?: string } = $props();
 </script>
 
-<footer class="on-steel border-t border-steel-line bg-steel py-10 text-on-steel-mid">
+<footer class="on-plate border-t border-plate-line bg-plate py-10 text-on-plate-mid">
 	<div class="wrap note">
-		<div class="flex flex-wrap justify-between gap-x-10 gap-y-2">
-			<p><span class="font-semibold text-on-steel">{site.brand}</span>, {site.descriptor}</p>
+		<div class="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-2">
+			<p>
+				<span class="font-display text-[1.5rem] leading-none font-extrabold text-on-plate">{site.brand}</span>,
+				{site.descriptor}
+			</p>
 			<p>{site.regionShort}, {site.hours}</p>
 		</div>
 
@@ -25,7 +28,7 @@
 			</ul>
 		</nav>
 
-		<p class="mt-5 border-t border-steel-line pt-5">
+		<p class="mt-5 border-t border-plate-line pt-5">
 			{site.legal.name}, ИНН {site.legal.inn}.
 			<a href={resolve('/policy')} class="link underline">Политика обработки персональных данных</a>
 		</p>
@@ -38,7 +41,7 @@
 	}
 	@media (hover: hover) and (pointer: fine) {
 		.link:hover {
-			color: var(--color-on-steel);
+			color: var(--color-on-plate);
 		}
 	}
 </style>
