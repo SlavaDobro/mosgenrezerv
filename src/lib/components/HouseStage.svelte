@@ -138,10 +138,10 @@
 
 		<div class="tools">
 			{#if mode === 'live'}
-				<button type="button" class="tool" aria-label="Повернуть дом влево" onclick={() => handle?.rotate(-1)}>
+				<button type="button" class="tool" aria-label={house.turnLeft} onclick={() => handle?.rotate(-1)}>
 					<Icon name="turn-left" size={18} />
 				</button>
-				<button type="button" class="tool" aria-label="Повернуть дом вправо" onclick={() => handle?.rotate(1)}>
+				<button type="button" class="tool" aria-label={house.turnRight} onclick={() => handle?.rotate(1)}>
 					<Icon name="turn-right" size={18} />
 				</button>
 			{:else if canLive && mode !== 'failed'}
