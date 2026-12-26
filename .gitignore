@@ -1,0 +1,31 @@
+node_modules
+
+# Output
+.output
+.vercel
+.netlify
+.wrangler
+.cloudflare
+/.svelte-kit
+/build
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.*
+!.env.example
+!.env.test
+
+# Vite
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
+
+.claude
+
+# Исходники картинок (png из ChatGPT); на сайте используются webp из static/img
+# задания *-prompt.md остаются в git
+_images_raw/*.png
+_images_raw/*-answer.md
