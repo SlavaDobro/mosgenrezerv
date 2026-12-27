@@ -15,10 +15,20 @@ npm run preview
 - В приложении Claude сервер запускается по имени `mosgenrezerv` из `.claude/launch.json`, собранная версия по имени `mosgenrezerv-preview`.
 - Тестов нет. Перед коммитом: `npm run check` (0 ошибок) и `npm run build`.
 - Сборка кладёт сайт в `build/`.
+- Сборка в подпапку: переменная `BASE_PATH=/имя`. В Git Bash путь портится (подставляется папка Git), задавайте её в PowerShell: `$env:BASE_PATH = '/mosgenrezerv'; npm run build`.
+- `PUBLIC_NOINDEX=1` при сборке закрывает сайт от поисковиков, даже когда `site.draft` выключен.
+
+## GitHub и демо
+
+- Репозиторий: https://github.com/SlavaDobro/mosgenrezerv, публичный. Демо: https://slavadobro.github.io/mosgenrezerv/.
+- Каждый push в `main` запускает `.github/workflows/pages.yml` и через минуту обновляет демо. Push в `main` означает публикацию.
+- Демо всегда собирается с `PUBLIC_NOINDEX=1`. Не убирайте эту переменную из workflow: `robots.txt` в подпапке поисковики не читают, сайт закрывает только метка `noindex` в страницах.
+- Коммиты только от имени пользователя, без соавторов.
 
 ## Нельзя без разрешения пользователя
 
-- Создавать репозиторий на GitHub, делать push, публиковать сайт где-либо.
+- Делать push в `main` (он обновляет демо на GitHub Pages) и публиковать сайт где-либо ещё.
+- Менять видимость репозитория, настройки Pages и закрытие от поисковиков.
 - Делать демо на поддомене. Только по команде и по `E:\1\1\GeneralClaude\playbooks\demo-subdomain.md`.
 - Ставить новые пакеты.
 - Выключать `site.draft`, пока в `src/lib/site.ts` временные данные.
