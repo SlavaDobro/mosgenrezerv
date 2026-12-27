@@ -34,7 +34,7 @@
 		<a href={home} class="text-ink no-underline" aria-label="{site.brand}: на главную">
 			<Logo descriptor={false} />
 		</a>
-		<a href={home} class="btn btn-outline btn-sm">На главную</a>
+		<a href={home} class="btn shrink-0 whitespace-nowrap btn-outline btn-sm">На главную</a>
 	</div>
 </header>
 
