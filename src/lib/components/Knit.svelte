@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ROW, stitches } from '#lib/knit.js';
+	import { ROW, stitches, UNIT } from '#lib/knit.js';
 
 	/*
 	 * Кусок вязаного полотна. repeat — узор повторяется на всю ширину (полосы),
@@ -24,7 +24,7 @@
 	const cols = $derived(Math.max(...rows.map((r) => r.length)));
 	const w = $derived(cols * size);
 	const h = $derived(+(rows.length * size * ROW).toFixed(2));
-	const paths = $derived(stitches([...rows], size));
+	const paths = $derived(stitches([...rows]));
 	/** Под петлями лежит та же нить потемнее: она видна в просветах. */
 	const under = $derived(
 		rows.map((row, r) => {
@@ -52,9 +52,11 @@
 			/>
 		{/each}
 	{/each}
-	{#each paths as p (p.key)}
-		<path d={p.d} style:fill={colors[p.key]} class="t" />
-	{/each}
+	<g transform="scale({size / UNIT})">
+		{#each paths as p (p.key)}
+			<path d={p.d} style:fill={colors[p.key]} class="t" />
+		{/each}
+	</g>
 {/snippet}
 
 {#if repeat}

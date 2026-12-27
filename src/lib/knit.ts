@@ -6,24 +6,39 @@
 /** Ширина петли — 1, высота ряда — 0.8 от ширины. */
 export const ROW = 0.8;
 
-const n = (v: number) => +v.toFixed(2);
+/** Петля рисуется на сетке 40 × 32: целые числа держат разметку страницы короткой. */
+export const UNIT = 40;
 
-/** Контур одной петли (две доли галочкой) в клетке с левым верхним углом x, y. */
-function stitch(x: number, y: number, s: number): string {
-	const h = s * ROW;
-	const p = (px: number, py: number) => `${n(x + px * s)} ${n(y + py * h)}`;
-	const leg = (m: (v: number) => number) =>
-		`M${p(m(0.5), 1.12)}C${p(m(0.24), 1)} ${p(m(0.03), 0.66)} ${p(m(0.04), 0.12)}C${p(m(0.05), -0.2)} ${p(m(0.34), -0.18)} ${p(m(0.42), 0.14)}C${p(m(0.49), 0.42)} ${p(m(0.5), 0.8)} ${p(m(0.5), 1.12)}Z`;
-	return leg((v) => v) + leg((v) => 1 - v);
-}
+type P = readonly [number, number];
+/** Левая доля петли: начало и три кривые, координаты в долях клетки. */
+const LEG: readonly P[] = [
+	[0.5, 1.12],
+	[0.24, 1], [0.03, 0.66], [0.04, 0.12],
+	[0.05, -0.2], [0.34, -0.18], [0.42, 0.14],
+	[0.49, 0.42], [0.5, 0.8], [0.5, 1.12]
+];
+
+/** Одна и та же строка для каждой петли: смещения считаются от её начала, поэтому страница хорошо сжимается. */
+const SHAPE = [(v: number) => v, (v: number) => 1 - v]
+	.map((mirror) => {
+		const pts = LEG.map(([x, y]) => [Math.round(mirror(x) * UNIT), Math.round(y * UNIT * ROW)]);
+		let d = '';
+		for (let k = 1; k < pts.length; k += 3) {
+			const [ox, oy] = pts[k - 1];
+			d += 'c' + pts.slice(k, k + 3).map(([x, y]) => `${x - ox} ${y - oy}`).join(' ');
+		}
+		return d + 'z';
+	})
+	.join('');
 
 /** Петли, сгруппированные по знаку: один путь на цвет. Пробел — пусто. */
-export function stitches(rows: string[], size: number): { key: string; d: string }[] {
+export function stitches(rows: string[]): { key: string; d: string }[] {
+	const [sx, sy] = [LEG[0][0] * UNIT, Math.round(LEG[0][1] * UNIT * ROW)];
 	const paths = new Map<string, string>();
 	rows.forEach((row, r) => {
 		[...row].forEach((ch, c) => {
 			if (ch === ' ') return;
-			paths.set(ch, (paths.get(ch) ?? '') + stitch(c * size, r * size * ROW, size));
+			paths.set(ch, `${paths.get(ch) ?? ''}M${c * UNIT + sx} ${r * UNIT * ROW + sy}${SHAPE}`);
 		});
 	});
 	return [...paths].map(([key, d]) => ({ key, d }));
