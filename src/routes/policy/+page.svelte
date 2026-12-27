@@ -23,7 +23,9 @@
 		name="description"
 		content="Какие данные собирает сайт {site.brand}, зачем они нужны, сколько хранятся и как их удалить."
 	/>
-	<link rel="canonical" href="{site.url}/policy" />
+	{#if !site.draft}
+		<link rel="canonical" href="{site.url}/policy" />
+	{/if}
 </svelte:head>
 
 <DraftRibbon />

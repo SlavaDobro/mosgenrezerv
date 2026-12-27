@@ -39,7 +39,9 @@
 <svelte:head>
 	<title>{title}</title>
 	<meta name="description" content={description} />
-	<link rel="canonical" href="{site.url}/" />
+	{#if !site.draft}
+		<link rel="canonical" href="{site.url}/" />
+	{/if}
 	<meta property="og:type" content="website" />
 	<meta property="og:locale" content="ru_RU" />
 	<meta property="og:site_name" content={site.brand} />

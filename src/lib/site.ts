@@ -36,6 +36,12 @@ export const site = {
 	}
 } as const;
 
+/**
+ * Сайт закрыт от поисковиков: пока он черновик или если сборка сделана
+ * с PUBLIC_NOINDEX=1 (так собирается демо на GitHub Pages).
+ */
+export const hidden: boolean = site.draft || import.meta.env.PUBLIC_NOINDEX === '1';
+
 export type MessengerKey = keyof typeof site.messengers;
 
 export const messengerLabels: Record<MessengerKey, string> = {
