@@ -6,7 +6,7 @@
 	import Icon from './Icon.svelte';
 
 	/*
-	 * Дом на первом экране. Сначала это картинка (она же запасной вид для телефона,
+	 * Вязаный дом на первом экране. Сначала это картинка (она же запасной вид для телефона,
 	 * браузера без WebGL и режима «меньше движения»). На компьютере с мышью
 	 * картинку сама сменяет трёхмерная сцена, в остальных случаях её включает кнопка.
 	 */
@@ -98,7 +98,7 @@
 				{/if}
 			{/each}
 		{/if}
-		<canvas bind:this={canvas} class={{ on: mode === 'live' }} aria-hidden="true"></canvas>
+		<canvas bind:this={canvas} class={{ on: mode === 'live', near: spot !== null }} aria-hidden="true"></canvas>
 
 		<!-- точки на самом доме: дублируют кнопки под сценой, поэтому скрыты от клавиатуры.
 		     Стоят в разметке заранее: сцена двигает их за камерой и сама показывает -->
@@ -158,13 +158,10 @@
 </div>
 
 <style>
-	.stage {
-		--tone: var(--color-mid);
-	}
 	.view {
 		position: relative;
 		aspect-ratio: 4 / 3;
-		/* сцена рисуется чуть шире колонки: подставка макета выходит к тексту */
+		/* сцена рисуется чуть шире колонки: коврик под домом выходит к тексту */
 		margin-inline: calc(var(--bleed, 0px) * -1);
 	}
 	.poster,
@@ -188,30 +185,32 @@
 		display: block;
 		opacity: 0;
 		pointer-events: none;
-		/* при приближении макет доходит до края сцены: край растворяется, а не обрезается */
-		-webkit-mask-image:
-			linear-gradient(to right, transparent, #000 6%, #000 94%, transparent),
-			linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
-		mask-image:
-			linear-gradient(to right, transparent, #000 6%, #000 94%, transparent),
-			linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
-		-webkit-mask-composite: source-in;
-		mask-composite: intersect;
 	}
 	canvas.on {
 		opacity: 1;
 		pointer-events: auto;
 	}
+	canvas.near {
+		/* при приближении дом доходит до края сцены: край растворяется, а не обрезается */
+		-webkit-mask-image:
+			linear-gradient(to right, transparent, #000 6%, #000 94%, transparent),
+			linear-gradient(to bottom, transparent 4%, #000 18%, #000 94%, transparent);
+		mask-image:
+			linear-gradient(to right, transparent, #000 6%, #000 94%, transparent),
+			linear-gradient(to bottom, transparent 4%, #000 18%, #000 94%, transparent);
+		-webkit-mask-composite: source-in;
+		mask-composite: intersect;
+	}
 
-	/* точки на макете есть только там, где есть мышь: на телефоне они слипаются, там работают кнопки ниже */
+	/* точки на доме есть только там, где есть мышь: на телефоне они слипаются, там работают кнопки ниже */
 	.dot {
 		display: none;
 		position: absolute;
 		top: 0;
 		left: 0;
-		width: 1.5rem;
-		height: 1.5rem;
-		margin: -0.75rem 0 0 -0.75rem;
+		width: 1.75rem;
+		height: 1.75rem;
+		margin: -0.875rem 0 0 -0.875rem;
 		border-radius: 50%;
 		cursor: pointer;
 		transition: opacity 200ms ease-out;
@@ -226,16 +225,16 @@
 		content: '';
 		position: absolute;
 		inset: 0.3125rem;
-		border: 2px solid var(--color-ink);
+		border: 4px solid var(--color-ink);
 		border-radius: 50%;
-		background: var(--color-tape);
+		background: var(--color-milk);
 		transition:
 			scale 150ms ease-out,
 			background-color 150ms ease-out;
 	}
 	.dot.on::before {
-		background: var(--color-signal);
-		scale: 1.3;
+		background: var(--color-honey);
+		scale: 1.25;
 	}
 	.dot:global([data-hidden]) {
 		opacity: 0;
@@ -245,20 +244,19 @@
 	.callout {
 		position: absolute;
 		inset: auto 0 0 0;
-		max-width: 26rem;
+		max-width: 27rem;
 		margin-inline: auto;
-		padding: 0.8rem 1rem;
-		border: 1.5px solid var(--color-ink);
-		border-radius: var(--radius-panel);
-		background: var(--color-tape);
+		padding: 1rem 1.25rem;
+		border-radius: 1.25rem;
+		background: var(--color-milk);
 		color: var(--color-ink);
-		font-size: var(--text-note);
+		font-size: 1rem;
 		line-height: 1.45;
 	}
 	.x {
 		position: absolute;
-		top: 0.1rem;
-		right: 0.1rem;
+		top: 0.3rem;
+		right: 0.3rem;
 		display: grid;
 		place-items: center;
 		width: 2.75rem;
@@ -270,14 +268,15 @@
 	.bar {
 		display: flex;
 		flex-wrap: wrap;
-		align-items: flex-start;
-		justify-content: space-between;
-		gap: 0.75rem;
-		margin-top: 0.75rem;
+		align-items: center;
+		justify-content: center;
+		gap: 0.6rem;
+		margin-top: 0.5rem;
 	}
 	.chips {
 		display: flex;
 		flex-wrap: wrap;
+		justify-content: center;
 		gap: 0.5rem;
 	}
 	.tools {
@@ -291,34 +290,40 @@
 		justify-content: center;
 		gap: 0.5rem;
 		min-height: 2.75rem;
-		padding: 0.4rem 0.85rem;
-		border: 1px solid var(--edge, var(--color-line-strong));
-		border-radius: var(--radius-ctl);
+		padding: 0.4rem 1rem;
+		border-radius: 999px;
+		background: color-mix(in oklab, var(--color-milk) 62%, transparent);
 		font-size: var(--text-note);
 		line-height: 1.2;
+		font-weight: 500;
 		color: inherit;
 		cursor: pointer;
 		transition:
 			background-color 150ms ease-out,
-			border-color 150ms ease-out,
 			color 150ms ease-out,
 			scale 150ms ease-out;
+	}
+	:global(.on-dark) .chip,
+	:global(.on-dark) .tool {
+		background: var(--color-plum-line);
 	}
 	.tool {
 		min-width: 2.75rem;
 		padding-inline: 0.6rem;
 	}
 	.tool.wide {
-		padding-inline: 0.85rem;
+		padding-inline: 1.1rem;
+		background: var(--color-ink);
+		color: var(--color-milk);
 		font-weight: 600;
 	}
 	.chip:active,
 	.tool:not(:disabled):active {
 		scale: 0.96;
 	}
-	.chip[aria-pressed='true'] {
-		border-color: var(--color-signal);
-		background: var(--color-signal);
+	.chip[aria-pressed='true'],
+	:global(.on-dark) .chip[aria-pressed='true'] {
+		background: var(--color-honey);
 		color: var(--color-ink);
 	}
 	.tool:disabled {
@@ -328,20 +333,18 @@
 	.hint {
 		min-height: 1.5em;
 		margin-top: 0.5rem;
-		color: var(--tone);
-	}
-	:global(.on-plate) .stage {
-		--tone: var(--color-on-plate-soft);
-		--edge: var(--color-plate-ctrl);
+		text-align: center;
+		color: var(--fg-mid);
 	}
 
 	@media (hover: hover) and (pointer: fine) {
 		.chip:not([aria-pressed='true']):hover,
-		.tool:not(:disabled):hover {
-			border-color: currentColor;
+		.tool:not(:disabled, .wide):hover {
+			background: var(--color-milk);
+			color: var(--color-ink);
 		}
 		.dot:hover::before {
-			scale: 1.3;
+			scale: 1.25;
 		}
 		.x:hover {
 			color: var(--color-ink);

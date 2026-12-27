@@ -9,6 +9,7 @@
 	import Footer from '#lib/components/Footer.svelte';
 	import Header from '#lib/components/Header.svelte';
 	import Hero from '#lib/components/Hero.svelte';
+	import KnitEdge from '#lib/components/KnitEdge.svelte';
 	import Kits from '#lib/components/Kits.svelte';
 	import LeadSection from '#lib/components/LeadSection.svelte';
 	import Outage from '#lib/components/Outage.svelte';
@@ -61,16 +62,25 @@
 
 <main id="main">
 	<Hero />
+	<KnitEdge from="var(--color-berry)" to="var(--color-ground)" accent="var(--color-honey)" pattern="peaks" />
 	<Routes />
+	<KnitEdge from="var(--color-ground)" to="var(--color-plum)" accent="var(--color-berry)" pattern="lice" />
 	<Outage />
+	<KnitEdge from="var(--color-plum)" to="var(--color-teal)" accent="var(--color-honey)" pattern="steps" />
 	<System />
+	<KnitEdge from="var(--color-teal)" to="var(--color-berry)" accent="var(--color-milk)" pattern="peaks" />
 	<Quiz />
+	<KnitEdge from="var(--color-berry)" to="var(--color-ground)" accent="var(--color-honey)" pattern="lice" />
 	<Kits />
 	<Extras />
+	<KnitEdge from="var(--color-ground)" to="var(--color-rose)" accent="var(--color-berry)" pattern="peaks" />
 	<Steps />
+	<KnitEdge from="var(--color-rose)" to="var(--color-ground)" accent="var(--color-plum)" pattern="steps" />
 	<Service />
 	<Faq />
+	<KnitEdge from="var(--color-ground)" to="var(--color-plum)" accent="var(--color-honey)" pattern="diamonds" />
 	<LeadSection />
+	<KnitEdge from="var(--color-plum)" to="var(--color-berry)" accent="var(--color-honey)" pattern="peaks" />
 </main>
 
 <Footer />
@@ -86,7 +96,7 @@
 		padding: 0.75rem 1.1rem;
 		border-radius: var(--radius-ctl);
 		background: var(--color-ink);
-		color: var(--color-ground);
+		color: var(--color-milk);
 		text-decoration: none;
 	}
 	.skip:focus {

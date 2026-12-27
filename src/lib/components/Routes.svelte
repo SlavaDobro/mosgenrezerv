@@ -4,31 +4,51 @@
 </script>
 
 <section class="section" aria-labelledby="routes-title">
-	<div class="wrap">
-		<h2 id="routes-title" class="headline">{routes.title}</h2>
-		<p class="lede">{routes.lede}</p>
+	<div class="wrap grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
+		<div class="lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:self-start">
+			<h2 id="routes-title" class="headline">{routes.title}</h2>
+			<p class="lede text-mid">{routes.lede}</p>
+		</div>
 
-		<!-- три строки, как позиции переключателя: запрос, что это значит, следующий шаг -->
-		<ul class="mt-10 border-t-2 border-ink">
+		<!-- три запроса: кому это подходит и какой следующий шаг -->
+		<ul class="grid gap-y-10">
 			{#each routes.items as item (item.id)}
-				<li
-					class="grid items-center gap-x-10 gap-y-3 border-b border-line py-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)_13rem] lg:py-7"
-				>
-					<h3 class="font-display text-[1.875rem] leading-[1.02] font-bold lg:text-[2.125rem]">
+				<li>
+					<h3 class="text-[clamp(1.5rem,1.2rem+1.1vw,2.125rem)] leading-[1.12] font-bold tracking-[-0.015em]">
 						{item.title}
 					</h3>
-					<p class="text-mid">{item.text}</p>
+					<p class="mt-2.5 max-w-[54ch] text-mid">{item.text}</p>
 					{#if item.interest}
-						<button
-							type="button"
-							class="btn btn-outline btn-sm justify-self-start lg:w-full"
-							onclick={() => goToForm(item.interest)}>{item.action}</button
-						>
+						<button type="button" class="go" onclick={() => goToForm(item.interest)}>{item.action}</button>
 					{:else}
-						<a href="#podbor" class="btn btn-outline btn-sm justify-self-start lg:w-full">{item.action}</a>
+						<a href="#podbor" class="go">{item.action}</a>
 					{/if}
 				</li>
 			{/each}
 		</ul>
 	</div>
 </section>
+
+<style>
+	/* ссылка, подчёркнутая ниткой: строчка волной */
+	.go {
+		display: inline-flex;
+		align-items: center;
+		min-height: 3rem;
+		margin-top: 0.4rem;
+		font-size: 1.125rem;
+		font-weight: 700;
+		color: var(--color-berry);
+		text-decoration: underline wavy;
+		text-decoration-color: var(--color-honey-deep);
+		text-decoration-thickness: 2px;
+		text-underline-offset: 0.35em;
+		cursor: pointer;
+		transition: text-decoration-color 150ms ease-out;
+	}
+	@media (hover: hover) and (pointer: fine) {
+		.go:hover {
+			text-decoration-color: var(--color-berry);
+		}
+	}
+</style>

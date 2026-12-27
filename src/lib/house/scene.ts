@@ -1,7 +1,7 @@
 /**
- * Макет дома на первом экране: чистый three.js, грузится отдельным куском только тогда,
- * когда его решили показать. Модель static/models/house.glb делает сессия Blender,
- * имена объектов и материалов заданы в задании на модель (см. AGENTS.md).
+ * Вязаный дом на первом экране: чистый three.js, грузится отдельным куском только тогда,
+ * когда его решили показать. Модель static/models/house.glb собирает скрипт Blender (см. AGENTS.md):
+ * каждая петля — копия одной детали, в файле лежат деталь и список положений.
  *
  * Правила сцены: холст живёт внутри своего блока, плотность пикселей не выше 2,
  * кадр рисуется только когда что-то изменилось, вне экрана и в скрытой вкладке цикл стоит.
@@ -11,7 +11,9 @@ import {
 	Color,
 	DirectionalLight,
 	HemisphereLight,
+	type InstancedMesh,
 	MathUtils,
+	Matrix4,
 	Mesh,
 	MeshStandardMaterial,
 	NoToneMapping,
@@ -31,11 +33,32 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import type { Power, SpotId } from '#lib/content.js';
 
-/* Цвета макета. Это материалы модели, а не интерфейса, поэтому живут здесь, а не в @theme. */
-const WALL = '#f4f5f1';
-const GRAPHITE = '#2a2d2e';
-const CABINET = '#b9beb8';
-const MOON = '#aebfd6';
+/* Цвета пряжи. Это материалы модели, а не интерфейса, поэтому живут здесь, а не в @theme. */
+const YARN: Record<string, string> = {
+	M_Wall: '#fff0dd',
+	M_Wall_U: '#cbb097',
+	M_Band: '#b01f41',
+	M_Roof: '#ad1c3e',
+	M_Roof_U: '#6f0f27',
+	M_Rim: '#8c1433',
+	M_Lawn: '#e08c84',
+	M_Lawn_U: '#a65a5a',
+	M_Honey: '#f3b43a',
+	M_Honey_U: '#b57a18',
+	M_Pom: '#f3b43a',
+	M_Plum: '#47203b',
+	M_Felt: '#7a2a50',
+	M_Tree: '#2f6b64',
+	M_Wood: '#b47a48',
+	M_Glass: '#5b3a4c',
+	M_Wire: '#47203b',
+	M_LED_Gen: '#47203b',
+	M_LED_ATS: '#47203b'
+};
+const AMBER = '#ffb52e';
+const PINE = '#63d3b4';
+const RED = '#ff5468';
+const MOON = '#a78fc4';
 
 const DEG = Math.PI / 180;
 const HOME = { theta: -38 * DEG, phi: 63 * DEG };
@@ -68,18 +91,37 @@ export type HouseHandle = {
 	dispose(): void;
 };
 
-function cssColor(el: Element, name: string, fallback: string): string {
-	return getComputedStyle(el).getPropertyValue(name).trim() || fallback;
+/**
+ * Пряжа: косая скрутка нити по развёртке петли и светлый ворс по краю силуэта.
+ * Скрутка гаснет, когда петля на экране мельче нескольких точек: иначе она рябит.
+ */
+function woolly(m: MeshStandardMaterial, twist: boolean): void {
+	if (twist) m.defines = { ...m.defines, USE_UV: '' };
+	m.onBeforeCompile = (shader) => {
+		shader.fragmentShader = shader.fragmentShader
+			.replace(
+				'#include <color_fragment>',
+				`#include <color_fragment>
+				${
+					twist
+						? `float ply = vUv.x * 2.0 + vUv.y * 2.4;
+				float plyFade = 1.0 - smoothstep(0.12, 0.45, fwidth(ply));
+				diffuseColor.rgb *= 1.0 + 0.15 * plyFade * sin(ply * 6.2832);`
+						: ''
+				}`
+			)
+			.replace(
+				'#include <opaque_fragment>',
+				`float fuzz = pow(1.0 - saturate(dot(normalize(vViewPosition), normal)), 2.5);
+				outgoingLight += diffuseColor.rgb * fuzz * 0.35 * (reflectedLight.indirectDiffuse + reflectedLight.directDiffuse + 0.05);
+				#include <opaque_fragment>`
+			);
+	};
+	m.customProgramCacheKey = () => (twist ? 'wool-twist' : 'wool');
 }
 
 export async function createHouse(opts: HouseOptions): Promise<HouseHandle> {
 	const { canvas, host, reduce } = opts;
-
-	const signal = cssColor(host, '--color-signal', '#f07a12');
-	const ground = cssColor(host, '--color-ground', '#d5d9d4');
-	const amber = cssColor(host, '--color-lamp-amber', '#ffb347');
-	const green = cssColor(host, '--color-lamp-green', '#36c173');
-	const red = cssColor(host, '--color-lamp-red', '#f0564d');
 
 	const gltf = await new GLTFLoader().loadAsync(opts.url);
 	const root = gltf.scene;
@@ -87,7 +129,7 @@ export async function createHouse(opts: HouseOptions): Promise<HouseHandle> {
 	const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true });
 	renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 	renderer.setClearColor(0x000000, 0);
-	// цвета макета плоские и заданы точно, тональная кривая их бы сдвинула
+	// цвета пряжи и заданы точно, тональная кривая их бы сдвинула
 	renderer.toneMapping = NoToneMapping;
 	renderer.shadowMap.enabled = true;
 
@@ -96,48 +138,38 @@ export async function createHouse(opts: HouseOptions): Promise<HouseHandle> {
 
 	/* ---------- материалы: цвета выставляем сами, чтобы не зависеть от экспорта ---------- */
 	const mats = new Map<string, MeshStandardMaterial>();
+	/** Чем проверяем, закрыта ли точка осмотра: крупные тела под петлями, а не тысячи петель. */
 	const solid: Mesh[] = [];
 	root.traverse((node) => {
 		const mesh = node as Mesh;
 		if (!mesh.isMesh) return;
-		const list = (Array.isArray(mesh.material) ? mesh.material : [mesh.material]) as Material[];
-		let emits = false;
-		for (const m of list) {
-			if (m instanceof MeshStandardMaterial) {
-				mats.set(m.name, m);
-				m.roughness = 0.92;
-				m.metalness = 0;
-				if (/^M_(Glass|LED_Gen|LED_ATS|Wire)$/.test(m.name)) emits = true;
-			}
-		}
+		const m = mesh.material as Material;
+		const emits = /^M_(Glass|LED_Gen|LED_ATS|Wire)$/.test(m.name);
+		if (m instanceof MeshStandardMaterial) mats.set(m.name, m);
 		mesh.castShadow = !emits;
 		mesh.receiveShadow = !emits;
-		if (!emits) solid.push(mesh);
+		if (!emits && !(mesh as InstancedMesh).isInstancedMesh) solid.push(mesh);
 	});
-	const paint = (name: string, hex: string) => mats.get(name)?.color.set(hex);
-	paint('M_Base', ground);
-	paint('M_Wall', WALL);
-	paint('M_Graphite', GRAPHITE);
-	paint('M_Glass', GRAPHITE);
-	paint('M_Orange', signal);
-	paint('M_Cabinet', CABINET);
-	paint('M_Wire', GRAPHITE);
-	paint('M_LED_Gen', GRAPHITE);
-	paint('M_LED_ATS', GRAPHITE);
+	for (const [name, m] of mats) {
+		m.roughness = 1;
+		m.metalness = 0;
+		if (YARN[name]) m.color.set(YARN[name]);
+		if (!/^M_(Glass|LED_Gen|LED_ATS)$/.test(name)) woolly(m, !/(_U|Felt|Wood)$/.test(name));
+	}
 
 	const glass = mats.get('M_Glass');
-	glass?.emissive.set(amber);
-	const shell = mats.get('M_Orange');
-	shell?.emissive.set(signal);
+	glass?.emissive.set(AMBER);
+	const shell = mats.get('M_Honey');
+	shell?.emissive.set(YARN.M_Honey);
 	const ledGen = mats.get('M_LED_Gen');
 	const ledAts = mats.get('M_LED_ATS');
 
 	/* ---------- свет ---------- */
-	const dayHemi = new Color('#ffffff');
+	const dayHemi = new Color('#fff3e6');
 	const nightHemi = new Color(MOON);
-	const hemi = new HemisphereLight(dayHemi, new Color(ground), 1.1);
+	const hemi = new HemisphereLight(dayHemi, new Color('#e8a793'), 1.5);
 	const key = new DirectionalLight('#ffffff', 2.2);
-	const dayKey = new Color('#ffffff');
+	const dayKey = new Color('#fff0dc');
 	const nightKey = new Color(MOON);
 	// встречный свет без тени: при повороте стены с теневой стороны не сливаются в одно пятно
 	const fill = new DirectionalLight('#ffffff', 0.55);
@@ -147,16 +179,25 @@ export async function createHouse(opts: HouseOptions): Promise<HouseHandle> {
 	const sphere = box.getBoundingSphere(new Sphere());
 	const center = new Vector3(0, (box.min.y + box.max.y) / 2, 0);
 	const radius = sphere.radius;
-	// кадр подгоняем по габаритам отдельных частей: общая коробка заметно больше самого макета
+	// кадр подгоняем по самим точкам модели: габаритные коробки заметно больше дома
 	const corners: Vector3[] = [];
-	const part = new Box3();
-	for (const child of root.children) {
-		part.setFromObject(child);
-		if (part.isEmpty()) continue;
-		for (const x of [part.min.x, part.max.x])
-			for (const y of [part.min.y, part.max.y])
-				for (const z of [part.min.z, part.max.z]) corners.push(new Vector3(x, y, z).sub(center));
-	}
+	root.updateWorldMatrix(true, true);
+	root.traverse((node) => {
+		const mesh = node as Mesh;
+		if (!mesh.isMesh) return;
+		if ((mesh as InstancedMesh).isInstancedMesh) {
+			const inst = mesh as InstancedMesh;
+			const m = new Matrix4();
+			for (let i = 0; i < inst.count; i += 3) {
+				inst.getMatrixAt(i, m);
+				corners.push(new Vector3().setFromMatrixPosition(m).applyMatrix4(mesh.matrixWorld));
+			}
+			return;
+		}
+		const pos = mesh.geometry.getAttribute('position');
+		for (let i = 0; i < pos.count; i += 40)
+			corners.push(new Vector3().fromBufferAttribute(pos, i).applyMatrix4(mesh.matrixWorld));
+	});
 
 	key.position.set(-radius * 0.7, radius * 1.5, radius * 0.9);
 	fill.position.set(radius * 0.9, radius * 0.6, -radius * 0.8);
@@ -168,7 +209,7 @@ export async function createHouse(opts: HouseOptions): Promise<HouseHandle> {
 	key.shadow.normalBias = 0.03;
 	key.shadow.bias = -0.0002;
 	key.shadow.radius = 3;
-	// макет неподвижен: тень считаем один раз
+	// дом неподвижен: тень считаем один раз
 	key.shadow.autoUpdate = false;
 	key.shadow.needsUpdate = true;
 
@@ -182,7 +223,7 @@ export async function createHouse(opts: HouseOptions): Promise<HouseHandle> {
 		[0, hz],
 		[0, -hz]
 	]) {
-		const light = new PointLight(amber, 0, 16, 2);
+		const light = new PointLight(AMBER, 0, 16, 2);
 		light.position.set(x * 2.1, 2.2, z * 2.1);
 		warm.push(light);
 		scene.add(light);
@@ -212,28 +253,39 @@ export async function createHouse(opts: HouseOptions): Promise<HouseHandle> {
 		camera.lookAt(controls.target);
 	};
 	/*
-	 * Расстояние, с которого макет целиком помещается в кадр. Считаем по углам
-	 * габаритной коробки и берём худший из поворотов вокруг дома: при вращении
+	 * Расстояние, с которого дом целиком помещается в кадр. Считаем по углам
+	 * модели и берём худший из поворотов вокруг дома: при вращении
 	 * подставка не выходит за край.
 	 */
 	const right = new Vector3();
 	const up = new Vector3();
 	const back = new Vector3();
+	const p = new Vector3();
 	const fit = (aspect: number) => {
 		const tv = Math.tan((camera.fov * DEG) / 2);
 		const th = tv * aspect;
 		let dist = 0;
-		for (let theta = 0; theta < Math.PI * 2; theta += 15 * DEG) {
+		for (let theta = 0; theta < Math.PI * 2; theta += 30 * DEG) {
 			back.setFromSphericalCoords(1, HOME.phi, theta);
 			right.set(Math.cos(theta), 0, -Math.sin(theta));
 			up.crossVectors(back, right);
 			for (const c of corners) {
-				const depth = c.dot(back);
-				dist = Math.max(dist, depth + Math.abs(c.dot(right)) / th, depth + Math.abs(c.dot(up)) / tv);
+				p.copy(c).sub(center);
+				const depth = p.dot(back);
+				dist = Math.max(dist, depth + Math.abs(p.dot(right)) / th, depth + Math.abs(p.dot(up)) / tv);
 			}
 		}
-		return dist * 1.02;
+		return dist * 1.05;
 	};
+	// высоту, на которую смотрит камера, берём ту, при которой дом занимает кадр плотнее всего
+	let best = { y: center.y, dist: Infinity };
+	for (let k = 0.2; k <= 0.6; k += 0.05) {
+		center.y = MathUtils.lerp(box.min.y, box.max.y, k);
+		const dist = fit(4 / 3);
+		if (dist < best.dist) best = { y: center.y, dist };
+	}
+	center.y = best.y;
+	controls.target.copy(center);
 
 	type Goal = { target: Vector3; theta: number; phi: number; dist: number };
 	let goal: Goal | null = null;
@@ -285,18 +337,18 @@ export async function createHouse(opts: HouseOptions): Promise<HouseHandle> {
 	}
 
 	/* ---------- состояние питания ---------- */
-	const cur = { key: 2.2, hemi: 1.1, night: 0, glass: 1, warm: 0, shell: 0 };
+	const cur = { key: 2.1, hemi: 1.5, night: 0, glass: 0.9, warm: 0, shell: 0 };
 	const want = { ...cur };
 	let power: Power = opts.power;
 
 	function applyLeds(t: number) {
 		const blink = reduce ? 1 : 0.55 + 0.45 * Math.sin(t * 9);
 		if (ledAts) {
-			ledAts.emissive.set(power === 'mains' ? green : power === 'gen' ? amber : red);
+			ledAts.emissive.set(power === 'mains' ? PINE : power === 'gen' ? AMBER : RED);
 			ledAts.emissiveIntensity = 1.4;
 		}
 		if (ledGen) {
-			ledGen.emissive.set(power === 'gen' ? green : amber);
+			ledGen.emissive.set(power === 'gen' ? PINE : AMBER);
 			ledGen.emissiveIntensity = power === 'gen' ? 1.4 : power === 'start' ? 1.6 * blink : 0;
 		}
 	}
@@ -317,10 +369,10 @@ export async function createHouse(opts: HouseOptions): Promise<HouseHandle> {
 		power = next;
 		const night = next !== 'mains';
 		const lit = next === 'mains' || next === 'gen';
-		want.key = night ? 0.62 : 2.2;
-		want.hemi = night ? 0.5 : 1.1;
+		want.key = night ? 0.55 : 2.1;
+		want.hemi = night ? 0.6 : 1.5;
 		want.night = night ? 1 : 0;
-		want.glass = lit ? (night ? 1.2 : 1) : 0;
+		want.glass = lit ? (night ? 1.25 : 0.9) : 0;
 		want.warm = night && lit ? 1 : 0;
 		want.shell = next === 'gen' ? 0.4 : next === 'start' ? 0.16 : 0;
 		if (instant || reduce) Object.assign(cur, want);

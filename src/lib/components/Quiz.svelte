@@ -14,9 +14,23 @@
 	} from '#lib/quiz.js';
 	import { goal } from '#lib/attribution.js';
 	import { goToForm, ui } from '#lib/ui.svelte.js';
+	import { houses } from '#lib/knit.js';
 	import Icon from './Icon.svelte';
+	import Knit from './Knit.svelte';
 
 	const total = quiz.steps.length;
+	const yarn = {
+		r: 'var(--color-berry)',
+		w: 'var(--color-rose)',
+		y: 'var(--color-honey)',
+		d: 'var(--color-plum)',
+		o: 'var(--color-berry)',
+		p: 'var(--color-honey)',
+		g: 'var(--color-plum-line)'
+	};
+	/** Ряд полоски прогресса: связанные вопросы и те, что впереди. */
+	const knitRow = (filled: boolean) => [filled ? 'bbbb' : 'aaaa', filled ? 'bbcb' : 'aaaa'];
+	const progress = { a: 'var(--color-line)', b: 'var(--color-berry)', c: 'var(--color-honey)' };
 
 	let answers: Answers = $state(emptyAnswers());
 	/** 0..2 — вопросы, 3 — результат */
@@ -100,28 +114,28 @@
 	}
 </script>
 
-<section id="podbor" class="section on-plate bg-plate text-on-plate" aria-labelledby="quiz-title">
+<section id="podbor" class="section on-dark bg-berry text-milk" aria-labelledby="quiz-title">
 	<div class="wrap">
 		<h2 id="quiz-title" class="headline">{quiz.title}</h2>
 		<p class="lede">{quiz.lede}</p>
 
 		<div
 			bind:this={card}
-			class="mt-9 rounded-panel border border-plate-line bg-plate-raised p-5 sm:p-8 lg:p-10"
+			class="patch mt-9 p-6 pt-8 sm:p-10 lg:p-12"
 		>
-			<div class="flex gap-1.5" aria-hidden="true">
+			<div class="flex gap-2 overflow-hidden rounded-[6px]" aria-hidden="true">
 				{#each quiz.steps as s, i (s.key)}
-					<i class={['progress', { 'is-done': done || i <= step }]}></i>
+					<div class="flex-1"><Knit rows={knitRow(done || i <= step)} colors={progress} size={13} repeat /></div>
 				{/each}
 			</div>
 
 			{#if !done}
 				{#key step}
 					<div class="step mt-7">
-						<h3 data-step-title tabindex="-1" id="quiz-q" class="title text-[1.5rem]">
+						<h3 data-step-title tabindex="-1" id="quiz-q" class="text-[clamp(1.5rem,1.25rem+1vw,2rem)] leading-[1.15] font-bold tracking-[-0.015em]">
 							{current.question}
 						</h3>
-						<p id="quiz-hint" class="note mt-2 text-on-plate-mid">{current.hint}</p>
+						<p id="quiz-hint" class="note mt-2 text-mid">{current.hint}</p>
 
 						<div
 							role="radiogroup"
@@ -143,8 +157,8 @@
 								>
 									<span class="mark" aria-hidden="true"><Icon name="check" size={14} stroke={3} /></span>
 									<span class="flex flex-col gap-1">
-										<span class="font-semibold">{opt.title}</span>
-										<span class="note text-on-plate-mid">{opt.text}</span>
+										<span class="text-[1.125rem] leading-snug font-semibold">{opt.title}</span>
+										<span class="note text-mid">{opt.text}</span>
 									</span>
 								</button>
 							{/each}
@@ -161,7 +175,7 @@
 					>
 						<Icon name="back" size={18} />{quiz.back}
 					</button>
-					<span class="note order-last w-full text-on-plate-mid tabular-nums sm:order-none sm:w-auto"
+					<span class="note order-last w-full text-mid tabular-nums sm:order-none sm:w-auto"
 						>{quiz.counter(step + 1)}</span
 					>
 					<!-- кнопка не блокируется: без ответа объясняем, что нужно выбрать -->
@@ -180,18 +194,19 @@
 			{:else if kit && result}
 				<div class="step mt-7 grid gap-x-12 gap-y-7 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
 					<div>
-						<p class="note font-semibold text-signal">{quiz.result.badge}</p>
-						<h3 data-step-title tabindex="-1" class="mt-2 text-[1.75rem] leading-[1.15] font-semibold">
+						<div class="mb-5" aria-hidden="true"><Knit rows={houses[kit.id]} colors={yarn} size={11} /></div>
+						<p class="font-semibold text-berry">{quiz.result.badge}</p>
+						<h3 data-step-title tabindex="-1" class="mt-1 text-[1.75rem] leading-[1.15] font-bold tracking-[-0.015em]">
 							Комплект: {kit.power.charAt(0).toLowerCase() + kit.power.slice(1)}
 						</h3>
-						<p class="mt-3 text-figure font-semibold tabular-nums">
+						<p class="mt-3 text-[2.75rem] leading-none font-extrabold tracking-[-0.03em] tabular-nums">
 							{kit.price}
-							<span class="note font-normal text-on-plate-mid">{kits.priceNote}</span>
+							<span class="note mt-2 block font-normal tracking-normal text-mid">{kits.priceNote}</span>
 						</p>
-						<p class="note mt-4 max-w-[54ch] text-on-plate-mid">
+						<p class="note mt-4 max-w-[54ch] text-mid">
 							{quiz.result.base}
 							{#each result.notes as n (n)}{n}{' '}{/each}
-							<span class="text-on-plate">{quiz.result.confirm}</span>
+							<span class="text-ink">{quiz.result.confirm}</span>
 						</p>
 					</div>
 
@@ -204,7 +219,7 @@
 								>{quiz.result.restart}</button
 							>
 						</div>
-						<p class="note mt-4 text-on-plate-mid">{quiz.result.assure}</p>
+						<p class="note mt-4 text-mid">{quiz.result.assure}</p>
 
 						<!-- ответы видны и правятся по одному, без прохода заново -->
 						<ul class="mt-5 flex flex-wrap gap-2">
@@ -219,7 +234,7 @@
 										)}"
 										onclick={() => go(i)}
 									>
-										<span class="text-on-plate-soft">{s.chip}:</span>
+										<span class="text-mid">{s.chip}:</span>
 										{answerShort(s.key, answers[s.key])}
 									</button>
 								</li>
@@ -235,17 +250,6 @@
 </section>
 
 <style>
-	.progress {
-		flex: 1;
-		height: 4px;
-		border-radius: 2px;
-		background: var(--color-plate-line);
-		transition: background-color 250ms ease-out;
-	}
-	.progress.is-done {
-		background: var(--color-signal);
-	}
-
 	@media (prefers-reduced-motion: no-preference) {
 		.step {
 			animation: step-in 250ms var(--ease-out-soft) both;
@@ -265,13 +269,12 @@
 	.option {
 		display: flex;
 		align-items: flex-start;
-		gap: 0.75rem;
+		gap: 0.85rem;
 		min-height: 100%;
-		padding: 1rem 1.1rem;
-		border: 1px solid var(--color-plate-ctrl);
-		border-radius: var(--radius-ctl);
-		background: var(--color-plate);
-		color: var(--color-on-plate);
+		padding: 1.1rem 1.2rem;
+		border: 2px solid transparent;
+		border-radius: 1.25rem;
+		background: var(--color-ground);
 		text-align: start;
 		cursor: pointer;
 		transition:
@@ -286,29 +289,31 @@
 		display: grid;
 		place-items: center;
 		flex: none;
-		width: 1.375rem;
-		height: 1.375rem;
-		margin-top: 0.1rem;
-		border: 1px solid var(--color-plate-ctrl);
+		width: 1.625rem;
+		height: 1.625rem;
+		border: 2px solid var(--color-line-strong);
 		border-radius: 50%;
+		background: var(--color-milk);
 		color: transparent;
 		transition:
 			background-color 150ms ease-out,
 			border-color 150ms ease-out;
 	}
 	.option[aria-checked='true'] {
-		border-color: var(--color-signal);
-		background: color-mix(in oklab, var(--color-signal) 12%, var(--color-plate));
-		box-shadow: 0 0 0 1px var(--color-signal);
+		border-color: var(--color-ink);
+		background: var(--color-honey);
+	}
+	.option[aria-checked='true'] .note {
+		color: var(--color-ink);
 	}
 	.option[aria-checked='true'] .mark {
-		border-color: var(--color-signal);
-		background: var(--color-signal);
-		color: var(--color-ink);
+		border-color: var(--color-ink);
+		background: var(--color-ink);
+		color: var(--color-honey);
 	}
 
 	.btn[aria-disabled='true'] {
-		opacity: 0.55;
+		opacity: 0.6;
 	}
 
 	.chip {
@@ -316,19 +321,20 @@
 		align-items: center;
 		gap: 0.4rem;
 		min-height: 2.75rem;
-		padding: 0.4rem 0.85rem;
-		border: 1px solid var(--color-plate-ctrl);
-		border-radius: var(--radius-ctl);
+		padding: 0.4rem 1rem;
+		border-radius: 999px;
+		background: var(--color-ground);
 		font-size: var(--text-note);
-		color: var(--color-on-plate);
 		cursor: pointer;
-		transition: border-color 150ms ease-out;
+		transition: background-color 150ms ease-out;
 	}
 
 	@media (hover: hover) and (pointer: fine) {
-		.option:hover,
+		.option:not([aria-checked='true']):hover {
+			border-color: var(--color-line-strong);
+		}
 		.chip:hover {
-			border-color: var(--color-signal);
+			background: var(--color-blush);
 		}
 	}
 </style>

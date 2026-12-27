@@ -2,10 +2,11 @@
 	import { onDestroy } from 'svelte';
 	import { hero, house, outage, type Power } from '#lib/content.js';
 	import HouseStage from './HouseStage.svelte';
+	import KnitEdge from './KnitEdge.svelte';
 
 	/*
-	 * Первый экран: макет дома по центру и панель, на которой посетитель сам
-	 * отключает сеть. Экран темнеет, окна гаснут, запускается генератор, свет возвращается.
+	 * Первый экран: вязаный дом по центру и пуговица, которой посетитель сам
+	 * отключает сеть. Темнеет, окна гаснут, запускается генератор, свет возвращается.
 	 * Время сжато: на участке это занимает от 30 секунд до 3 минут.
 	 */
 	let power = $state<Power>('mains');
@@ -18,11 +19,11 @@
 		{ key: 'home', name: outage.tracks[2] }
 	] as const;
 
-	/** Цвет лампы: g — есть сеть, a — питание от генератора, r — нет, w — ждёт или запускается. */
+	/** Нить у строки: p — сеть, h — генератор, off — питания нет, blink — запускается. */
 	const lamp = $derived({
-		grid: power === 'mains' ? 'g' : 'r',
-		gen: power === 'gen' ? 'a' : power === 'start' ? 'blink' : 'w',
-		home: power === 'mains' ? 'g' : power === 'gen' ? 'a' : 'r'
+		grid: power === 'mains' ? 'p' : 'off',
+		gen: power === 'gen' ? 'h' : power === 'start' ? 'blink' : 'off',
+		home: power === 'mains' ? 'p' : power === 'gen' ? 'h' : 'off'
 	});
 
 	function stop() {
@@ -43,15 +44,37 @@
 	onDestroy(stop);
 </script>
 
-<section id="top" class={['hero', { 'on-plate': night }]}>
+<section id="top" class={['hero', { 'on-dark': night }]}>
 	<div class="wrap grid-hero">
-		<h1 class="head font-display text-display font-extrabold">{hero.title}</h1>
-		<p class="lede-hero">{hero.lede}</p>
+		<h1 class="head">{hero.title}</h1>
+
+		<div class="intro">
+			<p class="lede-hero">{hero.lede}</p>
+			<div class="actions">
+				<a href="#zayavka" class="btn btn-primary">{hero.primary}</a>
+				<a href="#podbor" class="btn btn-outline">{hero.secondary}</a>
+			</div>
+			<p class="note assure">{hero.assure}</p>
+		</div>
 
 		<div class="stage-cell"><HouseStage {power} /></div>
 
-		<div class="panel on-plate" aria-labelledby="panel-title">
-			<h2 id="panel-title" class="font-display text-[1.75rem] leading-none font-bold">{house.panelTitle}</h2>
+		<div class="panel" aria-labelledby="panel-title">
+			<h2 id="panel-title" class="title">{house.panelTitle}</h2>
+			<button type="button" class="switch" onclick={toggle}>
+				<span class="coat" aria-hidden="true">
+					<svg viewBox="0 0 88 88">
+						<circle class="rim" cx="44" cy="44" r="43" />
+						<circle class="face" cx="44" cy="44" r="33" />
+						{#each [[34, 34], [54, 34], [34, 54], [54, 54]] as [x, y] (`${x}${y}`)}
+							<circle class="hole" cx={x} cy={y} r="5" />
+						{/each}
+						<path class="thread" d="M34 34 54 54M54 34 34 54" />
+					</svg>
+				</span>
+				<span>{night ? house.restore : house.cut}</span>
+			</button>
+			<p class="status" role="status" aria-live="polite">{house.status[power]}</p>
 			<dl class="lamps">
 				{#each rows as row (row.key)}
 					<div class="row">
@@ -61,30 +84,24 @@
 					</div>
 				{/each}
 			</dl>
-			<p class="status" role="status" aria-live="polite">{house.status[power]}</p>
-			<button type="button" class="btn switch" onclick={toggle}>
-				{night ? house.restore : house.cut}
-			</button>
-			<p class="note mt-3 text-on-plate-soft">{house.note}</p>
-		</div>
-
-		<div class="actions">
-			<div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-				<a href="#zayavka" class="btn btn-primary">{hero.primary}</a>
-				<a href="#podbor" class="btn btn-outline">{hero.secondary}</a>
-			</div>
-			<p class="note assure">{hero.assure}</p>
+			<p class="note small">{house.note}</p>
 		</div>
 	</div>
 </section>
+<KnitEdge
+	from={night ? 'var(--color-plum)' : 'var(--color-blush)'}
+	to="var(--color-berry)"
+	accent="var(--color-honey)"
+	pattern="diamonds"
+/>
 
-<!-- три цифры как строки шильдика на оборудовании -->
-<div class="wrap pb-(--section)">
-	<dl class="plate">
+<!-- три цифры на брусничном полотне -->
+<div class="band">
+	<dl class="wrap facts">
 		{#each hero.facts as fact (fact.value)}
 			<div>
-				<dt class="figure">{fact.value}</dt>
-				<dd class="note mt-2 text-mid">{fact.label}</dd>
+				<dt>{fact.value}</dt>
+				<dd class="note">{fact.label}</dd>
 			</div>
 		{/each}
 	</dl>
@@ -92,146 +109,171 @@
 
 <style>
 	.hero {
-		--bg: var(--color-ground);
 		--fg: var(--color-ink);
 		--fg-mid: var(--color-mid);
-		background: var(--bg);
+		background: var(--color-blush);
 		color: var(--fg);
-		padding-block: clamp(1.75rem, 1rem + 2.5vw, 3.5rem) clamp(2.5rem, 1.5rem + 3vw, 4rem);
+		padding-block: clamp(1.75rem, 1rem + 2vw, 2.75rem) 1.5rem;
 		transition:
 			background-color 600ms ease-out,
 			color 600ms ease-out;
 	}
-	.hero:global(.on-plate) {
-		--bg: var(--color-plate);
-		--fg: var(--color-on-plate);
-		--fg-mid: var(--color-on-plate-mid);
+	.hero:global(.on-dark) {
+		--fg: var(--color-on-plum);
+		--fg-mid: var(--color-on-plum-mid);
+		background: var(--color-plum);
 	}
 	.head {
 		grid-area: head;
-		max-width: 16em;
+		font-size: var(--text-display);
+		line-height: 1.02;
+		font-weight: 800;
+		letter-spacing: -0.028em;
+	}
+	.intro {
+		display: contents;
 	}
 	.lede-hero {
 		grid-area: lede;
-		max-width: 46ch;
-		color: var(--fg-mid);
-		transition: color 600ms ease-out;
+		font-size: 1.125rem;
+		line-height: 1.55;
+	}
+	.actions {
+		grid-area: actions;
+		display: grid;
+		gap: 0.75rem;
 	}
 	.assure {
-		margin-top: 1.1rem;
-		max-width: 46ch;
+		grid-area: assure;
 		color: var(--fg-mid);
 		transition: color 600ms ease-out;
-	}
-
-	/* телефон: заголовок, дом, панель, кнопки */
-	.grid-hero {
-		display: grid;
-		gap: 1.5rem;
-		grid-template-areas: 'head' 'lede' 'stage' 'panel' 'actions';
 	}
 	.stage-cell {
 		grid-area: stage;
 		min-width: 0;
 		--bleed: 1rem;
-		margin-top: -1rem;
 	}
 	.panel {
 		grid-area: panel;
 	}
-	.actions {
-		grid-area: actions;
+
+	/* телефон: заголовок, дом, пуговица, кнопки */
+	.grid-hero {
+		display: grid;
+		gap: 1.25rem;
+		grid-template-areas: 'head' 'lede' 'stage' 'panel' 'actions' 'assure';
 	}
 
-	.panel {
-		align-self: start;
-		padding: 1.25rem;
-		border: 1px solid var(--color-plate-line);
-		border-radius: var(--radius-panel);
-		background: var(--color-plate);
-		color: var(--color-on-plate);
-		transition: background-color 600ms ease-out;
+	.switch {
+		display: inline-flex;
+		align-items: center;
+		gap: 1rem;
+		margin-top: 0.75rem;
+		padding: 0.25rem 1rem 0.25rem 0.25rem;
+		border-radius: 999px;
+		font-size: 1.1875rem;
+		line-height: 1.2;
+		font-weight: 700;
+		text-align: start;
+		cursor: pointer;
 	}
-	.hero:global(.on-plate) .panel {
-		background: var(--color-plate-raised);
+	.coat {
+		flex: none;
+		width: 5.5rem;
+		transition: rotate 450ms var(--ease-out-soft), scale 150ms ease-out;
+	}
+	.coat svg {
+		display: block;
+		width: 100%;
+		filter: drop-shadow(0 5px 0 color-mix(in oklab, var(--color-honey-deep) 70%, #35142c));
+	}
+	.hero:global(.on-dark) .coat {
+		rotate: 90deg;
+	}
+	.switch:active .coat {
+		scale: 0.94;
+	}
+	.rim {
+		fill: var(--color-honey);
+	}
+	.face {
+		fill: var(--color-honey-deep);
+	}
+	.hole {
+		fill: var(--color-ink);
+	}
+	.thread {
+		stroke: var(--color-berry);
+		stroke-width: 4.5;
+		stroke-linecap: round;
+	}
+
+	.status {
+		min-height: 3em;
+		margin-top: 1rem;
+		font-size: 1.0625rem;
+		line-height: 1.5;
 	}
 	.lamps {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
-		margin-top: 1rem;
-		border-top: 1px solid var(--color-plate-line);
+		gap: 0.6rem;
+		margin-top: 0.5rem;
 	}
 	.row {
-		display: grid;
-		grid-template-columns: auto minmax(0, 1fr);
-		column-gap: 0.75rem;
-		align-items: center;
-		padding-block: 0.7rem;
-		border-bottom: 1px solid var(--color-plate-line);
+		display: flex;
+		align-items: baseline;
+		gap: 0.6rem;
 	}
 	.row dt {
-		font-weight: 600;
-		line-height: 1.2;
+		font-weight: 700;
 	}
 	.row dd {
-		grid-column: 2;
-		font-size: var(--text-note);
-		line-height: 1.3;
-		color: var(--color-on-plate-mid);
+		color: var(--fg-mid);
 	}
+	/* узелок нити вместо лампочки */
 	.lamp {
-		grid-row: span 2;
-		width: 1.125rem;
-		height: 1.125rem;
+		flex: none;
+		width: 0.95rem;
+		height: 0.95rem;
+		border: 3px solid currentColor;
 		border-radius: 50%;
-		border: 2px solid var(--color-plate-ctrl);
-		background: transparent;
+		transform: translateY(0.1rem);
 		transition:
 			background-color 200ms ease-out,
-			border-color 200ms ease-out,
-			box-shadow 200ms ease-out;
+			border-color 200ms ease-out;
 	}
-	.lamp[data-c='g'] {
-		border-color: var(--color-lamp-green);
-		background: var(--color-lamp-green);
-		box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-lamp-green) 22%, transparent);
+	.lamp[data-c='p'] {
+		border-color: var(--color-pine);
+		background: var(--color-pine);
 	}
-	.lamp[data-c='a'],
+	.lamp[data-c='h'],
 	.lamp[data-c='blink'] {
-		border-color: var(--color-lamp-amber);
-		background: var(--color-lamp-amber);
-		box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-lamp-amber) 24%, transparent);
+		border-color: var(--color-honey);
+		background: var(--color-honey);
 	}
-	.lamp[data-c='r'] {
-		border-color: var(--color-lamp-red);
-		background: transparent;
-	}
-	.status {
-		min-height: 3em;
-		margin-top: 0.9rem;
-		font-size: var(--text-note);
-		line-height: 1.5;
-	}
-	/* выключатель: белая клавиша на чёрной панели, оранжевая кнопка на экране остаётся одна */
-	.switch {
-		width: 100%;
-		margin-top: 0.5rem;
-		background: var(--color-tape);
-		border-color: var(--color-tape);
-		color: var(--color-ink);
+	.small {
+		margin-top: 1rem;
+		color: var(--fg-mid);
 	}
 
-	.plate {
+	.band {
+		background: var(--color-berry);
+		color: var(--color-milk);
+	}
+	.facts {
 		display: grid;
-		border: 1.5px solid var(--color-ink);
-		border-radius: var(--radius-panel);
-		background: var(--color-tape);
+		gap: 1.75rem 3rem;
+		padding-block: 1.75rem 2.25rem;
 	}
-	.plate > div {
-		padding: 1.25rem 1.5rem 1.4rem;
+	.facts dt {
+		font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.5rem);
+		line-height: 1.1;
+		font-weight: 800;
+		letter-spacing: -0.02em;
 	}
-	.plate > div + div {
-		border-top: 1.5px solid var(--color-ink);
+	.facts dd {
+		margin-top: 0.4rem;
+		max-width: 34ch;
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
@@ -245,54 +287,78 @@
 		}
 	}
 	@media (hover: hover) and (pointer: fine) {
-		.switch:hover {
-			background: var(--color-on-plate-mid);
-			border-color: var(--color-on-plate-mid);
+		.switch:hover .coat {
+			rotate: 12deg;
+		}
+		.hero:global(.on-dark) .switch:hover .coat {
+			rotate: 78deg;
 		}
 	}
 
-	@media (min-width: 640px) {
-		.plate {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-		}
-		.plate > div + div {
-			border-top: 0;
-			border-left: 1.5px solid var(--color-ink);
+	@media (min-width: 480px) {
+		.actions {
+			grid-template-columns: auto auto;
+			justify-content: start;
 		}
 	}
-	/* планшет: текст и кнопки слева, дом справа, панель полосой под ними */
+	@media (min-width: 640px) {
+		.facts {
+			grid-template-columns: 1.35fr 1fr 1fr;
+		}
+	}
+	/* планшет: дом слева, пуговица справа */
 	@media (min-width: 768px) {
 		.grid-hero {
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			grid-template-columns: minmax(0, 1fr) 15.5rem;
 			grid-template-areas:
 				'head head'
-				'lede stage'
-				'actions stage'
-				'panel panel';
-			grid-template-rows: auto auto 1fr auto;
-			column-gap: 2rem;
-			align-items: start;
+				'lede lede'
+				'actions actions'
+				'stage panel'
+				'assure assure';
+			column-gap: 1.5rem;
+		}
+		.lede-hero {
+			max-width: 60ch;
+		}
+		.panel {
+			align-self: center;
 		}
 	}
-	/* широкий экран: дом по центру, слева текст, справа панель */
-	@media (min-width: 1280px) {
+	/* широкий экран: заголовок по центру, под ним дом между текстом и пуговицей */
+	@media (min-width: 1200px) {
 		.grid-hero {
-			--page: 86rem;
-			grid-template-columns: minmax(0, 21rem) minmax(0, 1fr) 16.5rem;
+			grid-template-columns: 18rem minmax(0, 1fr) 15.5rem;
 			grid-template-areas:
 				'head head head'
-				'lede stage panel'
-				'actions stage panel';
-			grid-template-rows: auto auto 1fr;
-			column-gap: 2rem;
+				'intro stage panel';
+			column-gap: 1.5rem;
+			row-gap: 0;
 		}
 		.head {
-			max-width: none;
+			max-width: 17em;
+			margin-inline: auto;
+			text-align: center;
 		}
-		/* над коньком в кадре пусто: поднимаем сцену к заголовку, чтобы дом целиком попал в первый экран */
+		.intro {
+			grid-area: intro;
+			display: block;
+			align-self: center;
+		}
+		.actions {
+			grid-template-columns: minmax(0, 1fr);
+			margin-top: 1.5rem;
+		}
+		.assure {
+			margin-top: 1.25rem;
+		}
 		.stage-cell {
-			--bleed: 1.75rem;
-			margin-top: -3rem;
+			--bleed: 1.5rem;
+			margin-top: -1.5rem;
+			/* на низком окне дом уменьшается, чтобы вместе с заголовком поместиться на экран */
+			width: 100%;
+			max-width: max(30rem, (100svh - 17rem) * 4 / 3);
+			justify-self: center;
 		}
 	}
 </style>

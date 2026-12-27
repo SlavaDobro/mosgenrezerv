@@ -3,22 +3,22 @@
 	import Icon from './Icon.svelte';
 </script>
 
-<section id="voprosy" class="section section-rule" aria-labelledby="faq-title">
+<section id="voprosy" class="section pt-0" aria-labelledby="faq-title">
 	<div class="wrap">
 		<h2 id="faq-title" class="headline">{faq.title}</h2>
 
-		<div class="mt-9 grid gap-y-10">
+		<div class="mt-8 grid gap-y-10">
 			{#each faq.groups as group (group.title)}
-				<div class="grid gap-x-14 gap-y-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)]">
-					<h3 class="font-display text-[1.75rem] leading-[1.05] font-bold lg:pt-3">{group.title}</h3>
-					<div class="border-t-2 border-ink">
+				<div class="grid gap-x-16 gap-y-3 lg:grid-cols-[minmax(0,3fr)_minmax(0,8fr)]">
+					<h3 class="title text-berry lg:pt-4">{group.title}</h3>
+					<div class="grid gap-2">
 						{#each group.items as item (item.q)}
-							<details class="border-b border-line">
+							<details>
 								<summary>
 									<span>{item.q}</span>
-									<span class="sign"><Icon name="plus" size={20} /></span>
+									<span class="sign"><Icon name="plus" size={22} stroke={3} /></span>
 								</summary>
-								<div class="max-w-[68ch] pr-10 pb-6 text-mid">
+								<div class="answer">
 									{#each item.a as p (p)}
 										<p class="mt-3 first:mt-0">{p}</p>
 									{/each}
@@ -33,13 +33,20 @@
 </section>
 
 <style>
+	details {
+		border-radius: 1.25rem;
+		background: var(--color-milk);
+	}
 	summary {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 		gap: 1rem;
-		min-height: 3.5rem;
-		padding-block: 1rem;
+		min-height: 3.75rem;
+		padding: 0.9rem 1.25rem;
+		border-radius: 1.25rem;
+		font-size: 1.125rem;
+		line-height: 1.35;
 		font-weight: 600;
 		list-style: none;
 		cursor: pointer;
@@ -47,18 +54,21 @@
 	summary::-webkit-details-marker {
 		display: none;
 	}
+	.answer {
+		max-width: 66ch;
+		padding: 0.1rem 1.25rem 1.4rem;
+	}
 	.sign {
 		flex: none;
-		color: var(--color-mid);
+		color: var(--color-berry);
 		transition: rotate 200ms var(--ease-out-soft);
 	}
 	details[open] .sign {
 		rotate: 45deg;
-		color: var(--color-signal-ink);
 	}
 	@media (hover: hover) and (pointer: fine) {
-		summary:hover .sign {
-			color: var(--color-ink);
+		summary:hover {
+			color: var(--color-berry);
 		}
 	}
 </style>

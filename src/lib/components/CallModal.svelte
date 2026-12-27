@@ -28,7 +28,7 @@
 <!-- родной <dialog>: сам держит фокус внутри, закрывается по Esc и возвращает фокус на кнопку -->
 <dialog
 	bind:this={dialog}
-	class="on-plate"
+	class="patch"
 	aria-labelledby="call-title"
 	onclose={onClose}
 	onclick={(e) => e.target === dialog && dialog?.close()}
@@ -38,7 +38,7 @@
 			<Icon name="close" size={22} />
 		</button>
 		<h2 id="call-title" class="title pr-10 text-[1.5rem]">{lead.modal.title}</h2>
-		<p class="note mt-2 mb-6 text-on-plate-mid">{lead.modal.intro}</p>
+		<p class="note mt-2 mb-6 text-mid">{lead.modal.intro}</p>
 		{#key run}
 			<LeadForm
 				variant="modal"
@@ -54,36 +54,32 @@
 		max-height: calc(100dvh - 2rem);
 		margin: auto;
 		padding: 0;
-		border: 1px solid var(--color-plate-line);
-		border-radius: var(--radius-panel);
-		background: var(--color-plate);
-		color: var(--color-on-plate);
+		border: 0;
 		overflow-y: auto;
 		overscroll-behavior: contain;
 	}
 	dialog::backdrop {
-		background: oklch(0.2 0.01 250 / 0.6);
+		background: color-mix(in oklab, var(--color-plum) 72%, transparent);
 	}
 	.card {
 		position: relative;
-		padding: clamp(1.5rem, 5vw, 2.25rem);
+		padding: clamp(1.75rem, 6vw, 2.5rem);
 	}
 	.x {
 		position: absolute;
-		top: 0.5rem;
-		right: 0.5rem;
+		top: 0.9rem;
+		right: 0.9rem;
 		display: grid;
 		place-items: center;
 		width: 2.75rem;
 		height: 2.75rem;
 		border-radius: var(--radius-ctl);
-		color: var(--color-on-plate-mid);
+		color: var(--color-ink);
 		cursor: pointer;
 	}
 	@media (hover: hover) and (pointer: fine) {
 		.x:hover {
-			color: var(--color-on-plate);
-			background: var(--color-plate-raised);
+			background: var(--color-ground);
 		}
 	}
 	@media (prefers-reduced-motion: no-preference) {

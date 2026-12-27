@@ -29,7 +29,7 @@
 </svelte:head>
 
 <DraftRibbon />
-<header class="border-b border-ink">
+<header class="bg-milk">
 	<div class="wrap flex h-(--header-h) items-center justify-between gap-4">
 		<a href={home} class="text-ink no-underline" aria-label="{site.brand}: на главную">
 			<Logo descriptor={false} />
@@ -150,9 +150,9 @@
 	}
 	.summary {
 		margin-top: 1.5rem;
-		padding: 1rem 1.25rem;
-		border-inline-start: 3px solid var(--color-signal);
-		background: var(--color-tape);
+		padding: 1.25rem 1.5rem;
+		border-radius: 1.25rem;
+		background: var(--color-milk);
 	}
 	.summary + p {
 		margin-top: 1rem;
@@ -161,7 +161,7 @@
 		margin-top: 2.5rem;
 		font-size: var(--text-title);
 		line-height: 1.25;
-		font-weight: 600;
+		font-weight: 700;
 	}
 	h2 + p,
 	p + p,

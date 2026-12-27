@@ -1,205 +1,118 @@
 @import 'tailwindcss';
 
 /*
- * Два шрифта (оба OFL, файлы в src/lib/fonts):
- * Sofia Sans Extra Condensed — заголовки и цифры, узкий, как гравировка на шильдике;
- * Golos Text — весь остальной текст.
+ * Один шрифт на весь сайт: Rubik (OFL, файлы в src/lib/fonts). Мягкие углы букв
+ * рифмуются с вязкой; заголовки жирные, текст обычный.
  */
 @font-face {
-	font-family: 'Sofia Sans Extra Condensed';
+	font-family: 'Rubik';
 	font-style: normal;
 	font-display: swap;
-	font-weight: 1 1000;
-	src: url('./lib/fonts/sofia-sans-extra-condensed-cyrillic-ext-wght-normal.woff2')
-		format('woff2-variations');
-	unicode-range:
-		U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
-}
-@font-face {
-	font-family: 'Sofia Sans Extra Condensed';
-	font-style: normal;
-	font-display: swap;
-	font-weight: 1 1000;
-	src: url('./lib/fonts/sofia-sans-extra-condensed-cyrillic-wght-normal.woff2')
-		format('woff2-variations');
+	font-weight: 300 900;
+	src: url('./lib/fonts/rubik-cyrillic-wght-normal.woff2') format('woff2-variations');
 	unicode-range:
 		U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 @font-face {
-	font-family: 'Sofia Sans Extra Condensed';
+	font-family: 'Rubik';
 	font-style: normal;
 	font-display: swap;
-	font-weight: 1 1000;
-	src: url('./lib/fonts/sofia-sans-extra-condensed-latin-ext-wght-normal.woff2')
-		format('woff2-variations');
+	font-weight: 300 900;
+	src: url('./lib/fonts/rubik-latin-ext-wght-normal.woff2') format('woff2-variations');
 	unicode-range:
-		U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
-		U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113,
-		U+2C60-2C7F, U+A720-A7FF;
+		U+0100-0130, U+0132-0151, U+0154-0161, U+0164-017F, U+20AE, U+20B4, U+20B8-20B9, U+20BD;
 }
 @font-face {
-	font-family: 'Sofia Sans Extra Condensed';
+	font-family: 'Rubik';
 	font-style: normal;
 	font-display: swap;
-	font-weight: 1 1000;
-	src: url('./lib/fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2')
-		format('woff2-variations');
+	font-weight: 300 900;
+	src: url('./lib/fonts/rubik-latin-wght-normal.woff2') format('woff2-variations');
 	unicode-range:
-		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
-		U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+		U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2013-2014,
+		U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
 }
+/* запасные шрифты подогнаны по ширине: строки не прыгают, когда загрузится Rubik */
 @font-face {
-	font-family: 'Golos Text';
-	font-style: normal;
-	font-display: swap;
-	font-weight: 400 900;
-	src: url('./lib/fonts/golos-text-cyrillic-ext-wght-normal.woff2') format('woff2-variations');
-	unicode-range:
-		U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
-}
-@font-face {
-	font-family: 'Golos Text';
-	font-style: normal;
-	font-display: swap;
-	font-weight: 400 900;
-	src: url('./lib/fonts/golos-text-cyrillic-wght-normal.woff2') format('woff2-variations');
-	unicode-range:
-		U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-@font-face {
-	font-family: 'Golos Text';
-	font-style: normal;
-	font-display: swap;
-	font-weight: 400 900;
-	src: url('./lib/fonts/golos-text-latin-ext-wght-normal.woff2') format('woff2-variations');
-	unicode-range:
-		U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
-		U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113,
-		U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-	font-family: 'Golos Text';
-	font-style: normal;
-	font-display: swap;
-	font-weight: 400 900;
-	src: url('./lib/fonts/golos-text-latin-wght-normal.woff2') format('woff2-variations');
-	unicode-range:
-		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
-		U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/*
- * Запасные шрифты подогнаны по ширине, чтобы строки не прыгали, пока грузятся основные.
- * Ширина измерена на русском тексте сайта в Chrome на Windows: Golos шире Segoe UI на 7,5 %
- * и шире Arial на 7 %, Sofia занимает 74 % ширины Arial Narrow и 60 % ширины Arial.
- * Roboto на этом ПК нет, для него взяты значения Arial: на Android стоит перепроверить.
- */
-@font-face {
-	font-family: 'Golos Fallback';
+	font-family: 'Rubik Fallback';
 	src: local('Segoe UI');
-	size-adjust: 107.5%;
-	ascent-override: 92%;
-	descent-override: 25%;
+	size-adjust: 108%;
+	ascent-override: 87%;
+	descent-override: 23%;
 	line-gap-override: 0%;
 }
 @font-face {
-	font-family: 'Golos Fallback Arial';
+	font-family: 'Rubik Fallback Arial';
 	src: local('Roboto'), local('Arial');
-	size-adjust: 107%;
-	ascent-override: 92%;
-	descent-override: 25%;
-	line-gap-override: 0%;
-}
-@font-face {
-	font-family: 'Sofia Fallback';
-	src: local('Arial Narrow');
-	size-adjust: 74%;
-	ascent-override: 118%;
-	descent-override: 32%;
-	line-gap-override: 0%;
-}
-@font-face {
-	font-family: 'Sofia Fallback Arial';
-	src: local('Roboto'), local('Arial');
-	size-adjust: 60%;
-	ascent-override: 145%;
-	descent-override: 40%;
+	size-adjust: 105%;
+	ascent-override: 89%;
+	descent-override: 24%;
 	line-gap-override: 0%;
 }
 
 /*
- * Палитра снята с электрощита: серый корпус (как RAL 7035), графитовая гравировка,
- * белая маркировочная лента, чёрный шильдик. Акцент один, сигнальный оранжевый:
- * им отмечено всё, что относится к генератору, и главная кнопка.
- * Контраст: текст на сером 12,3 и 5,9; на чёрном шильдике 16,1 / 9,2 / 5,8;
- * тёмный текст на оранжевом 6,3; рамки полей не ниже 3,5.
+ * Палитра: клубки пряжи. Пудра — фон, слива — текст и ночь, брусника — крыша и главная
+ * кнопка, мёд — всё, что относится к генератору и свету, хвоя — внешняя сеть, молоко — бирки.
  */
 @theme {
-	--font-sans: 'Golos Text', 'Golos Fallback', 'Golos Fallback Arial', system-ui, sans-serif;
-	--font-display:
-		'Sofia Sans Extra Condensed', 'Sofia Fallback', 'Sofia Fallback Arial', system-ui, sans-serif;
+	--font-sans: 'Rubik', 'Rubik Fallback', 'Rubik Fallback Arial', system-ui, sans-serif;
 
-	--color-ground: #d5d9d4;
-	--color-recess: #c8cdc7;
-	--color-tape: #f6f7f3;
-	--color-line: #aab0aa;
-	--color-line-strong: #6b716d;
-	--color-ink: #17191a;
-	--color-mid: #474c4a;
+	--color-ground: #fbdfd1;
+	--color-blush: #f8c6b1;
+	--color-rose: #e3938a;
+	--color-milk: #fff5ea;
+	--color-line: #e6b3a3;
+	--color-line-strong: #9a6272;
+	--color-ink: #35142c;
+	--color-mid: #6a3e57;
 
-	--color-plate: #17191a;
-	--color-plate-raised: #232729;
-	--color-plate-line: #3a4043;
-	--color-plate-ctrl: #8a938f;
-	--color-on-plate: #f4f5f1;
-	--color-on-plate-mid: #b9beb8;
-	--color-on-plate-soft: #8f9692;
+	--color-plum: #35142c;
+	--color-plum-raised: #4a2140;
+	--color-plum-line: #70425f;
+	--color-plum-ctrl: #a87b92;
+	--color-on-plum: #ffebdd;
+	--color-on-plum-mid: #e0bcbd;
 
-	--color-signal: #f07a12;
-	--color-signal-deep: #d96a08;
-	--color-signal-wash: #fbe3c8;
-	--color-signal-ink: #8a3f00;
+	--color-berry: #a81b3d;
+	--color-berry-deep: #8a1230;
+	--color-honey: #f4b740;
+	--color-honey-deep: #e09a1c;
+	--color-pine: #2a625c;
+	--color-pine-soft: #7fb5a9;
+	--color-teal: #93c3b8;
 
-	/* лампы на панели первого экрана */
-	--color-lamp-green: #36c173;
-	--color-lamp-amber: #ffb347;
-	--color-lamp-red: #f0564d;
+	--color-live: #1f5f4c;
+	--color-live-wash: #d9ebdd;
+	--color-danger: #a01528;
 
-	--color-live: #17663f;
-	--color-live-wash: #dcefe3;
-	--color-live-on-plate: #7fd6a6;
-	--color-danger: #a8261e;
-	--color-danger-on-plate: #ffa99c;
-
-	/* шкала кеглей: роль = размер + интерлиньяж + насыщенность */
-	--text-display: clamp(3.25rem, 2rem + 5.4vw, 6.25rem);
-	--text-display--line-height: 0.92;
-	--text-headline: clamp(2.5rem, 1.9rem + 2.5vw, 4rem);
-	--text-headline--line-height: 1;
-	--text-title: 1.1875rem;
-	--text-title--line-height: 1.3;
-	--text-figure: 2.5rem;
-	--text-figure--line-height: 1;
+	/* шкала кеглей: роль = размер + интерлиньяж */
+	--text-display: clamp(2.125rem, 1.05rem + 4.5vw, 4.75rem);
+	--text-display--line-height: 1.02;
+	--text-headline: clamp(2rem, 1.45rem + 2.3vw, 3.375rem);
+	--text-headline--line-height: 1.06;
+	--text-title: 1.3125rem;
+	--text-title--line-height: 1.25;
 	--text-body: 1.0625rem;
-	--text-body--line-height: 1.55;
+	--text-body--line-height: 1.6;
 	--text-note: 0.9375rem;
 	--text-note--line-height: 1.5;
 
 	--ease-out-soft: cubic-bezier(0.2, 0, 0, 1);
 
-	--radius-ctl: 3px;
-	--radius-panel: 4px;
+	--radius-ctl: 1rem;
+	--radius-patch: 1.75rem;
 }
 
 :root {
 	color-scheme: light;
 	--gutter: clamp(1.25rem, 4vw, 2.5rem);
-	--page: 78rem;
-	--header-h: 4rem;
-	--section: clamp(4rem, 2.5rem + 5.5vw, 7.5rem);
+	--page: 82rem;
+	--header-h: 4.25rem;
+	--section: clamp(3.75rem, 2.25rem + 5vw, 6.75rem);
 }
 @media (max-width: 639px) {
 	:root {
-		--header-h: 3.5rem;
+		--header-h: 3.75rem;
 	}
 }
 
@@ -257,18 +170,21 @@
 	}
 
 	::selection {
-		background: var(--color-signal);
+		background: var(--color-honey);
 		color: var(--color-ink);
 	}
 
-	/* кольцо фокуса: графитовое на светлом, оранжевое на чёрном шильдике */
+	/* кольцо фокуса: сливовое на светлом, медовое на тёмном */
 	:focus-visible {
-		outline: 2px solid var(--color-ink);
+		outline: 3px solid var(--color-ink);
 		outline-offset: 3px;
-		border-radius: 2px;
+		border-radius: 6px;
 	}
-	.on-plate :focus-visible {
-		outline-color: var(--color-signal);
+	.on-dark :focus-visible {
+		outline-color: var(--color-honey);
+	}
+	.on-dark .patch :focus-visible {
+		outline-color: var(--color-ink);
 	}
 
 	button,
@@ -308,53 +224,56 @@
 	.section {
 		padding-block: var(--section);
 	}
-	/* светлые блоки разделяет линия, как стык панелей на щите */
-	.section-rule {
-		border-top: 1px solid var(--color-line);
-	}
 	.headline {
-		font-family: var(--font-display);
 		font-size: var(--text-headline);
-		line-height: 1;
-		font-weight: 700;
-		letter-spacing: 0.002em;
+		line-height: 1.06;
+		font-weight: 800;
+		letter-spacing: -0.018em;
 	}
 	.lede {
-		margin-top: 1.1rem;
-		max-width: 60ch;
-		color: var(--color-mid);
-	}
-	.on-plate .lede {
-		color: var(--color-on-plate-mid);
+		margin-top: 1rem;
+		max-width: 58ch;
+		font-size: 1.125rem;
+		line-height: 1.55;
 	}
 	.title {
 		font-size: var(--text-title);
-		line-height: 1.3;
-		font-weight: 600;
-	}
-	.figure {
-		font-family: var(--font-display);
-		font-size: var(--text-figure);
-		line-height: 1;
+		line-height: 1.25;
 		font-weight: 700;
-		font-variant-numeric: tabular-nums;
 	}
 	.note {
 		font-size: var(--text-note);
 		line-height: 1.5;
 	}
 
-	/* Кнопки: на экране одна оранжевая, остальные контурные или графитовые */
+	/* Нашивка: молочная ткань, пришитая ниткой по краю */
+	.patch {
+		position: relative;
+		border-radius: var(--radius-patch);
+		background: var(--color-milk);
+		color: var(--color-ink);
+	}
+	.patch::before {
+		content: '';
+		position: absolute;
+		inset: 0.5rem;
+		border: 2px dashed var(--thread, var(--color-rose));
+		border-radius: calc(var(--radius-patch) - 0.5rem);
+		pointer-events: none;
+	}
+
+	/* Кнопки: главная — брусничная нашивка со строчкой, остальные простые */
 	.btn {
+		position: relative;
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
 		gap: 0.5rem;
-		min-height: 3rem;
-		padding: 0.75rem 1.35rem;
-		border: 1.5px solid transparent;
+		min-height: 3.375rem;
+		padding: 0.8rem 1.6rem;
+		border: 2px solid transparent;
 		border-radius: var(--radius-ctl);
-		font-size: 1rem;
+		font-size: 1.0625rem;
 		line-height: 1.2;
 		font-weight: 600;
 		text-align: center;
@@ -374,65 +293,74 @@
 		cursor: default;
 	}
 	.btn-primary {
-		background: var(--color-signal);
-		border-color: var(--color-signal);
-		color: var(--color-ink);
+		background: var(--color-berry);
+		color: var(--color-milk);
+	}
+	.btn-primary::before {
+		content: '';
+		position: absolute;
+		inset: 3px;
+		border: 1.5px dashed color-mix(in oklab, var(--color-milk) 55%, transparent);
+		border-radius: calc(var(--radius-ctl) - 5px);
+		pointer-events: none;
 	}
 	.btn-outline {
-		border-color: var(--color-ink);
-		color: var(--color-ink);
-		background: transparent;
-	}
-	.on-plate .btn-outline {
-		border-color: var(--color-plate-ctrl);
-		color: var(--color-on-plate);
+		border-color: currentColor;
+		color: inherit;
 	}
 	.btn-dark {
 		background: var(--color-ink);
-		border-color: var(--color-ink);
-		color: var(--color-tape);
+		color: var(--color-milk);
+	}
+	.btn-honey {
+		background: var(--color-honey);
+		color: var(--color-ink);
 	}
 	.btn-sm {
 		min-height: 2.75rem;
-		padding: 0.55rem 1rem;
+		padding: 0.5rem 1.1rem;
+		border-radius: 0.875rem;
+		font-size: 1rem;
 	}
 	@media (hover: hover) and (pointer: fine) {
 		.btn-primary:not(:disabled):hover {
-			background: var(--color-signal-deep);
-			border-color: var(--color-signal-deep);
+			background: var(--color-berry-deep);
 		}
 		.btn-outline:not(:disabled):hover {
 			background: var(--color-ink);
-			color: var(--color-tape);
+			border-color: var(--color-ink);
+			color: var(--color-milk);
 		}
-		.on-plate .btn-outline:not(:disabled):hover {
-			border-color: var(--color-signal);
-			background: var(--color-plate-raised);
-			color: var(--color-on-plate);
+		.on-dark :not(.patch *).btn-outline:not(:disabled):hover {
+			background: var(--color-on-plum);
+			border-color: var(--color-on-plum);
+			color: var(--color-ink);
 		}
 		.btn-dark:not(:disabled):hover {
-			background: var(--color-plate-line);
-			border-color: var(--color-plate-line);
+			background: var(--color-plum-line);
+		}
+		.btn-honey:not(:disabled):hover {
+			background: var(--color-honey-deep);
 		}
 	}
 
-	/* Поля формы стоят на чёрном шильдике */
+	/* Поля формы лежат на нашивке */
 	.field {
 		display: grid;
 		gap: 0.4rem;
 	}
 	.field-label {
 		font-size: var(--text-note);
-		color: var(--color-on-plate-mid);
+		font-weight: 500;
 	}
 	.field-input {
 		width: 100%;
-		min-height: 3rem;
-		padding: 0.7rem 0.9rem;
-		border: 1px solid var(--color-plate-ctrl);
+		min-height: 3.25rem;
+		padding: 0.75rem 1rem;
+		border: 2px solid var(--color-line-strong);
 		border-radius: var(--radius-ctl);
-		background: var(--color-plate);
-		color: var(--color-on-plate);
+		background: #fff;
+		color: var(--color-ink);
 		font-family: inherit;
 		line-height: 1.4;
 		transition:
@@ -440,23 +368,16 @@
 			box-shadow 150ms ease-out;
 	}
 	.field-input::placeholder {
-		color: var(--color-on-plate-soft);
+		color: #8b6679;
 		opacity: 1;
 	}
 	.field-input:focus {
 		outline: none;
-		border-color: var(--color-signal);
-		box-shadow: 0 0 0 1px var(--color-signal);
+		border-color: var(--color-ink);
+		box-shadow: 0 0 0 3px var(--color-honey);
 	}
 	.field-input[aria-invalid='true'] {
-		border-color: var(--color-danger-on-plate);
-		box-shadow: 0 0 0 1px var(--color-danger-on-plate);
-	}
-	/* поле с ошибкой в фокусе: красная рамка остаётся, оранжевое кольцо показывает фокус */
-	.field-input[aria-invalid='true']:focus {
-		box-shadow:
-			0 0 0 1px var(--color-danger-on-plate),
-			0 0 0 3px var(--color-signal);
+		border-color: var(--color-danger);
 	}
 	/* в режиме высокой контрастности тени не рисуются, возвращаем системный контур */
 	@media (forced-colors: active) {
@@ -467,11 +388,12 @@
 	}
 	.field-hint {
 		font-size: var(--text-note);
-		color: var(--color-on-plate-soft);
+		color: var(--color-mid);
 	}
 	.field-error {
 		font-size: var(--text-note);
-		color: var(--color-danger-on-plate);
+		font-weight: 500;
+		color: var(--color-danger);
 	}
 
 	.sr-only-live {

@@ -2,34 +2,29 @@
 	import { extras } from '#lib/content.js';
 </script>
 
-<section id="ceny" class="section bg-tape" aria-labelledby="extras-title">
-	<div class="wrap grid gap-x-14 gap-y-8 lg:grid-cols-2">
+<section id="ceny" class="section pt-0" aria-labelledby="extras-title">
+	<div class="wrap grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
 		<div>
 			<h2 id="extras-title" class="headline">{extras.title}</h2>
 			{#each extras.paragraphs as p (p)}
-				<p class="mt-5 max-w-[58ch] text-mid first-of-type:mt-6">{p}</p>
+				<p class="mt-5 max-w-[56ch] text-mid">{p}</p>
 			{/each}
 		</div>
 
-		<div>
+		<div class="lg:pt-2">
 			<table class="w-full border-collapse">
 				<caption class="sr-only-live">{extras.caption}</caption>
-				<thead>
-					<tr class="note text-mid">
-						<th scope="col" class="border-b-2 border-ink py-3 pr-4 text-start font-normal"
-							>{extras.columns[0]}</th
-						>
-						<th scope="col" class="border-b-2 border-ink py-3 text-end font-normal">{extras.columns[1]}</th>
+				<thead class="sr-only-live">
+					<tr>
+						<th scope="col">{extras.columns[0]}</th>
+						<th scope="col">{extras.columns[1]}</th>
 					</tr>
 				</thead>
 				<tbody>
 					{#each extras.rows as [name, cost] (name)}
 						<tr>
-							<th scope="row" class="border-b border-line py-3.5 pr-4 text-start font-normal">{name}</th>
-							<td
-								class="border-b border-line py-2.5 text-end font-display text-[1.5rem] leading-none font-bold whitespace-nowrap tabular-nums"
-								>{cost}</td
-							>
+							<th scope="row">{name}</th>
+							<td>{cost}</td>
 						</tr>
 					{/each}
 				</tbody>
@@ -38,3 +33,28 @@
 		</div>
 	</div>
 </section>
+
+<style>
+	th,
+	td {
+		padding-block: 0.95rem;
+		border-bottom: 2px dashed var(--color-line);
+		vertical-align: baseline;
+	}
+	th {
+		padding-right: 1.5rem;
+		font-weight: 400;
+		text-align: start;
+	}
+	td {
+		font-size: 1.1875rem;
+		font-weight: 700;
+		text-align: end;
+		white-space: nowrap;
+		font-variant-numeric: tabular-nums;
+	}
+	thead th {
+		padding: 0;
+		border: 0;
+	}
+</style>

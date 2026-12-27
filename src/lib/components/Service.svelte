@@ -2,16 +2,17 @@
 	import { service } from '#lib/content.js';
 </script>
 
-<section id="servis" class="section section-rule" aria-labelledby="service-title">
-	<div class="wrap">
-		<h2 id="service-title" class="headline">{service.title}</h2>
-		<p class="lede">{service.lede}</p>
-
-		<dl class="mt-10 grid gap-x-10 lg:grid-cols-3">
+<section id="servis" class="section" aria-labelledby="service-title">
+	<div class="wrap grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+		<div>
+			<h2 id="service-title" class="headline">{service.title}</h2>
+			<p class="lede text-mid">{service.lede}</p>
+		</div>
+		<dl class="grid gap-7">
 			{#each service.items as item (item.title)}
-				<div class="border-t-2 border-ink py-5 lg:pb-0">
+				<div>
 					<dt class="title">{item.title}</dt>
-					<dd class="mt-2 text-mid">{item.text}</dd>
+					<dd class="mt-1.5 text-mid">{item.text}</dd>
 				</div>
 			{/each}
 		</dl>

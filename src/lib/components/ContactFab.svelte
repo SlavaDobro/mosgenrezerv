@@ -44,8 +44,8 @@
 			<Icon name="message" size={20} /><span class="label">Написать</span>
 		</button>
 	</div>
-	<div bind:this={menu} id="contact-menu" popover class="on-plate menu">
-		<p class="note mb-3 text-on-plate-mid">Ответим {site.hours}</p>
+	<div bind:this={menu} id="contact-menu" popover class="menu">
+		<p class="note mb-3 text-mid">Ответим {site.hours}</p>
 		<ContactLinks phone />
 	</div>
 {/if}
@@ -67,11 +67,11 @@
 		visibility: hidden;
 		pointer-events: none;
 	}
-	/* на телефоне кнопка без подписи, чтобы меньше закрывала текст */
-	@media (max-width: 639px) {
+	/* подпись видна только там, где сбоку от текста есть свободное поле: иначе кнопка закрывает цены */
+	@media (max-width: 1599px) {
 		.trigger {
-			width: 3rem;
-			height: 3rem;
+			width: 3.5rem;
+			height: 3.5rem;
 			padding: 0;
 		}
 		.label {
@@ -83,10 +83,11 @@
 			white-space: nowrap;
 		}
 	}
+	/* светлая кайма отделяет кнопку от тёмных блоков, над которыми она проезжает */
 	.trigger {
-		box-shadow:
-			0 1px 2px oklch(0 0 0 / 0.2),
-			0 8px 24px -8px oklch(0 0 0 / 0.35);
+		flex: none;
+		border-color: var(--color-milk);
+		border-radius: 999px;
 	}
 	.menu {
 		position: fixed;
@@ -99,11 +100,10 @@
 		max-width: calc(100vw - 2rem);
 		margin: 0;
 		padding: 1rem;
-		border: 1px solid var(--color-plate-line);
-		border-radius: var(--radius-panel);
-		background: var(--color-plate);
-		color: var(--color-on-plate);
-		box-shadow: 0 16px 40px -12px oklch(0 0 0 / 0.45);
+		border: 3px solid var(--color-ink);
+		border-radius: 1.25rem;
+		background: var(--color-milk);
+		color: var(--color-ink);
 	}
 	@media (prefers-reduced-motion: no-preference) {
 		.menu:popover-open {
